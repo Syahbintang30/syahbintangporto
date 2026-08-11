@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#161618] text-[#f7f5f2] antialiased overflow-x-hidden selection:bg-[#c496ff] selection:text-[#161618];
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #161618;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a30;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46;
+}
+
+/* Blueprint Glass Panel & Card styling */
+.blueprint-card {
+  background: #222226;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.blueprint-card:hover {
+  border-color: rgba(196, 150, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+}
+
+.blueprint-nav {
+  background: rgba(34, 34, 38, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Blueprint Monospace Badge Indicator */
+.blueprint-badge {
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  color: #c496ff;
+  display: inline-flex;
+  align-items: center;
+}
+.blueprint-badge::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #c496ff;
+  border-radius: 2px;
+  margin-right: 10px;
+}
+
+/* Blueprint Button Style */
+.btn-blueprint-primary {
+  background-color: #f7f5f2;
+  color: #161618;
+  font-family: 'Fira Code', monospace;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.btn-blueprint-primary:hover {
+  background-color: #c496ff;
+  color: #161618;
+  box-shadow: 0 0 25px rgba(196, 150, 255, 0.3);
+}
+
+.btn-blueprint-secondary {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #f7f5f2;
+  font-family: 'Fira Code', monospace;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.btn-blueprint-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(196, 150, 255, 0.4);
+  color: #c496ff;
+}
+
+.text-gradient-blueprint {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#f7f5f2] via-[#e2e0dc] to-[#c496ff];
+}
+
+.text-gradient-lavender {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-[#c496ff] to-[#a1d8c0];
+}
