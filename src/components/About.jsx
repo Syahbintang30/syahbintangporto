@@ -31,31 +31,30 @@ export const About = () => {
   return (
     <section id="about" className="py-20 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222226] border border-white/10 mb-3">
-            <span className="w-2 h-2 rounded-sm bg-[#c496ff]"></span>
-            <span className="font-mono text-xs text-[#c496ff] tracking-wider uppercase">
-              ABOUT & BACKGROUND
-            </span>
-          </div>
+          <span className="font-mono text-xs text-[#a1d8c0] tracking-widest uppercase block mb-2 font-bold">// 01. EDUCATIONAL BACKGROUND</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f7f5f2] tracking-tight">
             Education & <span className="text-[#c496ff]">Core Competencies</span>
           </h2>
-          <p className="mt-3 text-[#929292] text-base max-w-2xl mx-auto">
-            Combining academic excellence from IPB University with practical modern software engineering expertise.
+          <p className="mt-3 text-[#929292] text-sm max-w-2xl mx-auto font-mono">
+            Combining academic foundations from IPB University with modern software engineering expertise.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          
+
           {/* IPB Education Card */}
           <div className="lg:col-span-5 blueprint-card p-8 rounded-3xl flex flex-col justify-between relative overflow-hidden group">
             <div>
               <div className="flex items-center gap-4 mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-[#c496ff]/15 border border-[#c496ff]/30 flex items-center justify-center text-[#c496ff]">
-                  <GraduationCap className="w-6 h-6" />
+                <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-[#c496ff]/40 shadow-xl bg-[#242424] flex-shrink-0">
+                  <img
+                    src={profile.avatarUrl || '/syahbintang.png'}
+                    alt={profile.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <div>
                   <span className="text-xs font-mono text-[#a1d8c0] uppercase tracking-wider block">FORMAL EDUCATION</span>
@@ -67,7 +66,7 @@ export const About = () => {
               <div className="space-y-3 mb-8">
                 <div className="p-4 rounded-xl bg-[#18181b] border border-white/5">
                   <div className="text-[11px] font-mono text-[#c496ff] mb-1 uppercase">Degree Program</div>
-                  <div className="text-sm font-bold text-[#f7f5f2]">Teknologi Rekayasa Perangkat Lunak (Software Engineering)</div>
+                  <div className="text-sm font-bold text-[#f7f5f2]">Software Engineering Degree (TRPL)</div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-[#18181b] border border-white/5 flex items-center justify-between">
@@ -86,7 +85,7 @@ export const About = () => {
 
             <div className="pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-[#929292]">
               <span>📍 Bogor, Indonesia</span>
-              <span>🎓 Akreditasi Unggul</span>
+              <span>🎓 Accredited Outstanding (A)</span>
             </div>
           </div>
 

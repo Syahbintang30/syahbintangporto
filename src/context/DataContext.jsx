@@ -3,7 +3,7 @@ import { initialData } from '../data/initialData';
 
 const DataContext = createContext();
 
-const STORAGE_KEY = 'syah_bintang_porto_data_v1';
+const STORAGE_KEY = 'syah_bintang_porto_data_v3';
 const ADMIN_PIN = '1234';
 
 export const DataProvider = ({ children }) => {
@@ -37,7 +37,7 @@ export const DataProvider = ({ children }) => {
       setIsAdminLoggedIn(true);
       return { success: true };
     }
-    return { success: false, message: 'PIN Salah! Coba gunakan PIN default: 1234' };
+    return { success: false, message: 'Incorrect PIN! Try default PIN: 1234' };
   };
 
   const logoutAdmin = () => {
@@ -124,7 +124,7 @@ export const DataProvider = ({ children }) => {
 
   // Export / Import / Reset
   const resetToDefault = () => {
-    if (window.confirm('Apakah Anda yakin ingin mengembalikan semua data ke pengaturan awal (default)?')) {
+    if (window.confirm('Are you sure you want to reset all portfolio data to factory defaults?')) {
       setData(initialData);
       localStorage.removeItem(STORAGE_KEY);
     }
@@ -147,9 +147,9 @@ export const DataProvider = ({ children }) => {
         setData(importedData);
         return { success: true };
       }
-      return { success: false, message: 'Format file JSON tidak sesuai struktur portofolio.' };
+      return { success: false, message: 'Invalid JSON file structure.' };
     } catch (e) {
-      return { success: false, message: 'Gagal membaca file JSON: ' + e.message };
+      return { success: false, message: 'Failed to parse JSON file: ' + e.message };
     }
   };
 

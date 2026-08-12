@@ -36,16 +36,11 @@ export const Contact = () => {
         
         {/* Section Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222226] border border-white/10 mb-3">
-            <span className="w-2 h-2 rounded-sm bg-[#c496ff]"></span>
-            <span className="font-mono text-xs text-[#c496ff] tracking-wider uppercase">
-              LET'S TALK & COLLABORATE
-            </span>
-          </div>
+          <span className="font-mono text-xs text-[#c496ff] tracking-widest uppercase block mb-2 font-bold">// 07. LET'S TALK & COLLABORATE</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f7f5f2] tracking-tight">
             Get In <span className="text-[#c496ff]">Touch</span>
           </h2>
-          <p className="mt-3 text-[#929292] text-base max-w-2xl mx-auto">
+          <p className="mt-3 text-[#929292] text-sm font-mono max-w-2xl mx-auto">
             Interested in hiring me as a Software Engineer or discussing custom engineering solutions? Feel free to reach out.
           </p>
         </div>

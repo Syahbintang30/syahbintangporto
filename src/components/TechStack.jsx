@@ -7,11 +7,11 @@ import {
 
 export const TechStack = () => {
   const { techStack } = usePortfolioData();
-  const [activeCategory, setActiveCategory] = useState('Semua');
+  const [activeCategory, setActiveCategory] = useState('All');
 
-  const categories = ['Semua', 'Frontend', 'Backend', 'Database', 'DevOps & Tools'];
+  const categories = ['All', 'Frontend', 'Backend', 'Database', 'DevOps & Tools'];
 
-  const filteredTech = activeCategory === 'Semua'
+  const filteredTech = activeCategory === 'All'
     ? techStack
     : techStack.filter((item) => item.category === activeCategory);
 
@@ -42,16 +42,11 @@ export const TechStack = () => {
         
         {/* Section Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222226] border border-white/10 mb-3">
-            <span className="w-2 h-2 rounded-sm bg-[#c496ff]"></span>
-            <span className="font-mono text-xs text-[#c496ff] tracking-wider uppercase">
-              SKILLS & TOOLKIT
-            </span>
-          </div>
+          <span className="font-mono text-xs text-[#c496ff] tracking-widest uppercase block mb-2 font-bold">// 03. SKILLS & TOOLKIT</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f7f5f2] tracking-tight">
             Tech <span className="text-[#c496ff]">Stack</span> & Tools
           </h2>
-          <p className="mt-3 text-[#929292] text-base max-w-2xl mx-auto">
+          <p className="mt-3 text-[#929292] text-sm font-mono max-w-2xl mx-auto">
             Technologies, frameworks, databases, and software engineering tools I use daily.
           </p>
         </div>
@@ -103,7 +98,7 @@ export const TechStack = () => {
 
         {filteredTech.length === 0 && (
           <div className="text-center py-12 text-[#929292] font-mono text-xs">
-            Belum ada item tech stack dalam kategori ini.
+            No tech stack items found in this category.
           </div>
         )}
 

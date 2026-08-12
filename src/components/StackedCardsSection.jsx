@@ -66,10 +66,9 @@ export const StackedCardsSection = () => {
           
           {/* Left Column: Dynamic Titles */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222226] border border-white/10">
-              <span className="w-2 h-2 rounded-sm bg-[#c496ff]"></span>
-              <span className="font-mono text-xs text-[#c496ff] tracking-wider uppercase">
-                WHAT I DO • COMPETENCIES
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#222226] border border-[#c496ff]/30 shadow-md">
+              <span className="font-mono text-xs text-[#c496ff] tracking-wider uppercase font-semibold">
+                // CORE CAPABILITIES & STACK
               </span>
             </div>
 

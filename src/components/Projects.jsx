@@ -17,20 +17,15 @@ export const Projects = () => {
   return (
     <section id="projects" className="py-20 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#222226] border border-white/10 mb-3">
-            <span className="w-2 h-2 rounded-sm bg-[#c496ff]"></span>
-            <span className="font-mono text-xs text-[#c496ff] tracking-wider uppercase">
-              SELECTED WORKS & PROJECTS
-            </span>
-          </div>
+          <span className="font-mono text-xs text-[#a1d8c0] tracking-widest uppercase block mb-2 font-bold">// 04. FEATURED PROJECTS</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f7f5f2] tracking-tight">
-            Software <span className="text-[#c496ff]">Portfolio</span>
+            Featured <span className="text-[#c496ff]">Projects & Portfolio</span>
           </h2>
-          <p className="mt-3 text-[#929292] text-base max-w-2xl mx-auto">
-            A showcase of web platforms, APIs, and software engineering systems I have built.
+          <p className="mt-3 text-[#929292] text-sm font-mono max-w-2xl mx-auto">
+            A showcase of web platforms, microservice APIs, and software engineering systems I have built.
           </p>
         </div>
 
@@ -40,11 +35,10 @@ export const Projects = () => {
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all duration-200 uppercase tracking-wider ${
-                activeCategory === cat
+              className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all duration-200 uppercase tracking-wider ${activeCategory === cat
                   ? 'bg-[#c496ff] text-[#161618] shadow-md shadow-[#c496ff]/20'
                   : 'bg-[#222226] text-[#929292] hover:text-[#f7f5f2] border border-white/5'
-              }`}
+                }`}
             >
               {cat}
             </button>
@@ -67,7 +61,7 @@ export const Projects = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#222226] via-transparent to-transparent opacity-90"></div>
-                  
+
                   {/* Category Pill */}
                   <span className="absolute top-4 left-4 px-3 py-1 text-[10px] font-mono font-bold text-[#c496ff] bg-[#161618]/90 border border-white/10 rounded-full uppercase backdrop-blur-md">
                     {project.category}
@@ -147,7 +141,7 @@ export const Projects = () => {
 
         {filteredProjects.length === 0 && (
           <div className="text-center py-16 text-[#929292] font-mono text-xs">
-            Belum ada proyek dalam kategori ini.
+            No projects found in this category.
           </div>
         )}
 
