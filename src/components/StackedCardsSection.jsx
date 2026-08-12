@@ -64,52 +64,33 @@ export const StackedCardsSection = () => {
         
         <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
-          {/* Left Column: Dynamic Titles */}
+          {/* Left Column: Dynamic Active Competency Info */}
           <div className="lg:col-span-5 space-y-6">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#222226] border border-[#c496ff]/30 shadow-md">
               <span className="font-mono text-xs text-[#c496ff] tracking-wider uppercase font-semibold">
-                // CORE CAPABILITIES & STACK
+                // CORE COMPETENCIES
               </span>
             </div>
 
-            <div className="h-40 relative overflow-hidden">
-              {cardsData.map((item, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ 
-                    opacity: activeStep === idx ? 1 : 0, 
-                    y: activeStep === idx ? 0 : (activeStep > idx ? -30 : 30) 
-                  }}
-                  transition={{ duration: 0.5, ease: "easeOut" }}
-                  className="absolute inset-0 flex flex-col justify-center"
-                >
-                  <span className="font-mono text-xs text-[#a1d8c0] tracking-widest block mb-1">
-                    STEP {item.step} / 04
-                  </span>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f7f5f2] tracking-tight">
-                    {item.title}
-                  </h2>
-                </motion.div>
-              ))}
+            <div className="min-h-[180px] flex flex-col justify-center">
+              <motion.div
+                key={activeStep}
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                className="space-y-3"
+              >
+                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f7f5f2] tracking-tight leading-tight">
+                  {cardsData[activeStep].title}
+                </h2>
+                <p className="text-sm sm:text-base text-[#929292] leading-relaxed max-w-md">
+                  {cardsData[activeStep].desc}
+                </p>
+              </motion.div>
             </div>
 
-            <div className="h-28 relative overflow-hidden">
-              {cardsData.map((item, idx) => (
-                <motion.p
-                  key={idx}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: activeStep === idx ? 1 : 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="absolute inset-0 text-sm text-[#929292] leading-relaxed"
-                >
-                  {item.desc}
-                </motion.p>
-              ))}
-            </div>
-
-            {/* Step Indicators */}
-            <div className="flex gap-2 pt-4">
+            {/* Indicator Bars */}
+            <div className="flex gap-2 pt-2">
               {cardsData.map((_, idx) => (
                 <div
                   key={idx}

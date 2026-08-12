@@ -3,7 +3,7 @@ import { initialData } from '../data/initialData';
 
 const DataContext = createContext();
 
-const STORAGE_KEY = 'syah_bintang_porto_data_v3';
+const STORAGE_KEY = 'syah_bintang_porto_data_v4';
 const ADMIN_PIN = '1234';
 
 export const DataProvider = ({ children }) => {

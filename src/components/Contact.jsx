@@ -23,6 +23,10 @@ export const Contact = () => {
     e.preventDefault();
     if (!formData.name || !formData.email || !formData.message) return;
     
+    const subject = encodeURIComponent(formData.subject || `Message from ${formData.name}`);
+    const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
+    window.location.href = `mailto:syahbintang30@gmail.com?subject=${subject}&body=${body}`;
+
     setFormSubmitted(true);
     setTimeout(() => {
       setFormSubmitted(false);
