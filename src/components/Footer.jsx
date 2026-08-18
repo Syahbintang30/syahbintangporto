@@ -19,7 +19,7 @@ export const Footer = () => {
           {/* Column 1: Brand & Bio (5 cols) */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-[#f7f5f2] hover:bg-[#c496ff] flex items-center justify-center text-[#161618] font-mono font-black text-sm tracking-tighter shadow-md flex-shrink-0 transition-colors">
+              <div className="w-10 h-10 rounded-xl bg-[#f7f5f2] hover:bg-[#FACC15] flex items-center justify-center text-[#161618] font-mono font-black text-sm tracking-tighter shadow-md flex-shrink-0 transition-colors">
                 SB
               </div>
               <div>
@@ -32,44 +32,39 @@ export const Footer = () => {
               </div>
             </div>
 
-            <p className="text-xs text-[#929292] leading-relaxed max-w-md pt-1">
-              Software Engineering graduate from IPB University dedicated to engineering fast, scalable, and resilient web applications backed by clean code standards.
+            <p className="text-xs text-[#929292] leading-relaxed max-w-md">
+              Full-Stack Developer based in Depok, Indonesia. Focused on building modern, high-performance web applications with Laravel, React, and PostgreSQL.
             </p>
-
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#1b1b1f] border border-emerald-500/30 text-[11px] text-emerald-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Available for Full-time & Engineering Roles</span>
-            </div>
           </div>
 
           {/* Column 2: Navigation Links (3 cols) */}
           <div className="md:col-span-3 space-y-3">
             <h4 className="text-[#f7f5f2] font-bold text-xs uppercase tracking-wider font-mono">
-              // Navigation
+              Navigation
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
-                <a href="#about" className="hover:text-[#c496ff] transition-colors flex items-center gap-1.5">
+                <a href="#about" className="hover:text-[#FACC15] transition-colors flex items-center gap-1.5">
                   <span>→</span> About & Education
                 </a>
               </li>
               <li>
-                <a href="#competencies" className="hover:text-[#c496ff] transition-colors flex items-center gap-1.5">
+                <a href="#competencies" className="hover:text-[#FACC15] transition-colors flex items-center gap-1.5">
                   <span>→</span> Core Competencies
                 </a>
               </li>
               <li>
-                <a href="#techstack" className="hover:text-[#c496ff] transition-colors flex items-center gap-1.5">
+                <a href="#techstack" className="hover:text-[#FACC15] transition-colors flex items-center gap-1.5">
                   <span>→</span> Tech Stack & Tools
                 </a>
               </li>
               <li>
-                <a href="#projects" className="hover:text-[#c496ff] transition-colors flex items-center gap-1.5">
+                <a href="#projects" className="hover:text-[#FACC15] transition-colors flex items-center gap-1.5">
                   <span>→</span> Featured Projects
                 </a>
               </li>
               <li>
-                <a href="#certifications" className="hover:text-[#c496ff] transition-colors flex items-center gap-1.5">
+                <a href="#certifications" className="hover:text-[#FACC15] transition-colors flex items-center gap-1.5">
                   <span>→</span> Certifications
                 </a>
               </li>
@@ -79,11 +74,11 @@ export const Footer = () => {
           {/* Column 3: Direct Connect & Socials (4 cols) */}
           <div className="md:col-span-4 space-y-3">
             <h4 className="text-[#f7f5f2] font-bold text-xs uppercase tracking-wider font-mono">
-              // Direct Connect
+              Direct Connect
             </h4>
             <div className="space-y-2 text-xs text-[#929292]">
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-[#c496ff]" />
+                <Mail className="w-3.5 h-3.5 text-[#FACC15]" />
                 <a href={`mailto:${profile.email}`} className="hover:text-[#f7f5f2] transition-colors">
                   {profile.email}
                 </a>
@@ -100,18 +95,18 @@ export const Footer = () => {
                 href={profile.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-[#1f1f23] border border-white/10 hover:border-[#c496ff] hover:text-[#f7f5f2] transition-all flex items-center gap-1.5 text-[11px]"
+                className="px-3 py-1.5 rounded-xl bg-[#1f1f23] border border-white/10 hover:border-[#FACC15] hover:text-[#f7f5f2] transition-all flex items-center gap-1.5 text-[11px]"
               >
-                <Github className="w-3.5 h-3.5 text-[#c496ff]" />
+                <Github className="w-3.5 h-3.5 text-[#FACC15]" />
                 <span>GitHub</span>
               </a>
               <a
                 href={profile.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-xl bg-[#1f1f23] border border-white/10 hover:border-[#c496ff] hover:text-[#f7f5f2] transition-all flex items-center gap-1.5 text-[11px]"
+                className="px-3 py-1.5 rounded-xl bg-[#1f1f23] border border-white/10 hover:border-[#FACC15] hover:text-[#f7f5f2] transition-all flex items-center gap-1.5 text-[11px]"
               >
-                <Linkedin className="w-3.5 h-3.5 text-[#c496ff]" />
+                <Linkedin className="w-3.5 h-3.5 text-[#FACC15]" />
                 <span>LinkedIn</span>
               </a>
             </div>
@@ -128,10 +123,10 @@ export const Footer = () => {
           {/* Scroll to Top */}
           <button
             onClick={scrollToTop}
-            className="px-3.5 py-1.5 rounded-xl bg-[#1f1f23] border border-white/10 text-[#929292] hover:text-[#f7f5f2] hover:border-[#c496ff]/50 transition-all flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-xl bg-[#1f1f23] border border-white/10 text-[#929292] hover:text-[#f7f5f2] hover:border-[#FACC15]/50 transition-all flex items-center gap-1.5"
           >
             <span>BACK TO TOP</span>
-            <ArrowUp className="w-3.5 h-3.5 text-[#c496ff]" />
+            <ArrowUp className="w-3.5 h-3.5 text-[#FACC15]" />
           </button>
         </div>
 

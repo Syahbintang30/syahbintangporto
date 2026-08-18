@@ -44,7 +44,6 @@ export const ComparisonSection = () => {
 
         {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="font-mono text-xs text-[#c496ff] tracking-widest uppercase block mb-2 font-bold">// 02. ENGINEERING DISCIPLINE & STANDARDS</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f7f5f2] tracking-tight">
             Engineering & <span className="text-[#c496ff]">Core Standards</span>
           </h2>

@@ -3,7 +3,7 @@ export const initialData = {
     name: "Syah Bintang",
     title: "Software Engineer",
     subtitle: "Software Engineering Graduate — IPB University",
-    bio: "Software Engineering graduate from IPB University dedicated to engineering fast, scalable, and responsive full-stack web applications. Grounded in solid software architecture, clean code discipline, and modern UX standards, ready to deliver high-impact digital solutions.",
+    bio: "Full-Stack Developer based in Depok, Indonesia and Software Engineering graduate from IPB University. Experienced in building production web applications using Laravel, React, and PostgreSQL with a focus on speed, clean code, and great user experience.",
     tagline: "Transforming Ideas into High-Impact Digital Products",
     email: "syahbintang30@gmail.com",
     phone: "+62 856-9598-8172",
@@ -16,9 +16,9 @@ export const initialData = {
     availableForWork: true,
     stats: [
       { label: "Education", value: "IPB University" },
+      { label: "Degree Major", value: "Software Engineering" },
       { label: "Completed Projects", value: "10+ Projects" },
-      { label: "Hire Status", value: "Ready to Hire" },
-      { label: "GPA / Distinction", value: "3.80 / 4.00" }
+      { label: "Status", value: "Ready to Hire" }
     ]
   },
 
@@ -32,10 +32,12 @@ export const initialData = {
     { id: "6", name: "HTML5 / CSS3", category: "Frontend", level: "Expert", icon: "Layout", color: "#E34F26" },
 
     // Backend
-    { id: "7", name: "Node.js", category: "Backend", level: "Advanced", icon: "Server", color: "#339933" },
-    { id: "8", name: "Express.js", category: "Backend", level: "Advanced", icon: "Cpu", color: "#AAAAAA" },
-    { id: "9", name: "Python", category: "Backend", level: "Intermediate", icon: "Terminal", color: "#3776AB" },
-    { id: "10", name: "RESTful APIs", category: "Backend", level: "Expert", icon: "Zap", color: "#FF6C37" },
+    { id: "7", name: "Laravel", category: "Backend", level: "Expert", icon: "Server", color: "#FF2D20" },
+    { id: "8", name: "PHP", category: "Backend", level: "Expert", icon: "FileCode", color: "#777BB4" },
+    { id: "9", name: "Node.js", category: "Backend", level: "Advanced", icon: "Server", color: "#339933" },
+    { id: "10", name: "Express.js", category: "Backend", level: "Advanced", icon: "Cpu", color: "#AAAAAA" },
+    { id: "11", name: "RESTful APIs", category: "Backend", level: "Expert", icon: "Zap", color: "#FF6C37" },
+    { id: "12", name: "Python", category: "Backend", level: "Intermediate", icon: "Terminal", color: "#3776AB" },
 
     // Database
     { id: "11", name: "PostgreSQL", category: "Database", level: "Advanced", icon: "Database", color: "#4169E1" },
@@ -51,91 +53,52 @@ export const initialData = {
 
   projects: [
     {
-      id: "proj-1",
-      title: "AgroSmart Analytics Platform",
+      id: "proj-guitarclass",
+      title: "Guitarclassbynde",
       category: "Fullstack",
-      description: "Web-based precision agriculture monitoring and analytics dashboard platform for crop health detection and yield forecasting. Capstone software project at IPB University.",
-      longDescription: "AgroSmart Analytics is a full-stack web platform integrating agricultural IoT sensor feeds with interactive chart visualizations. Built with React.js frontend, Node.js backend, and optimized REST API endpoints.",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-      tags: ["React.js", "Node.js", "Express", "PostgreSQL", "Tailwind CSS", "Recharts"],
-      demoUrl: "https://example.com/demo-agrosmart",
-      githubUrl: "https://github.com/syahbintang/agrosmart-analytics",
+      description: "Interactive online music learning and 1-on-1 coaching platform with structured video curriculum and practice tools.",
+      longDescription: "Guitarclassbynde is a comprehensive online music learning platform designed for guitarists of all levels. Features structured curriculum video delivery, real-time 1-on-1 video call coaching integration with mentor Nde, interactive chord & scale practice tools, and seamless member registration and access management.",
+      image: "/project-guitarclass.webp",
+      tags: ["Laravel", "PHP", "JavaScript", "Tailwind CSS", "MySQL", "REST API"],
+      demoUrl: "https://guitarclassbynde.id/ndeofficial",
       featured: true
     },
     {
-      id: "proj-2",
-      title: "DevSpace Community Portal",
+      id: "proj-nutrafood",
+      title: "Nutrafood",
       category: "Fullstack",
-      description: "Developer community platform and social portal for sharing code snippets, technology articles, and discussing software engineering architecture.",
-      longDescription: "DevSpace provides an open hub for software engineers to exchange technical knowledge. Core features include JWT authentication, real-time markdown preview, instant search indexing, and post bookmarking.",
-      image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
-      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "PostgreSQL"],
-      demoUrl: "https://example.com/demo-devspace",
-      githubUrl: "https://github.com/syahbintang/devspace-community",
+      description: "Corporate web application and digital product showcase for PT. Nutrafood manufacturing facilities and services.",
+      longDescription: "Nutrafood is a modern web application built for PT. Nutrafood to showcase their food processing and contract manufacturing capabilities. Developed with responsive interactive UI components, dynamic product formulation displays, company portfolio highlights, and optimized client inquiry channels.",
+      image: "/project-nutrafood.png",
+      tags: ["Laravel", "PHP", "JavaScript", "Tailwind CSS", "MySQL", "Vite"],
+      demoUrl: "https://nutrafood.id/",
       featured: true
     },
     {
-      id: "proj-3",
-      title: "OmniOrder E-Commerce API Gateway",
-      category: "Backend",
-      description: "High-throughput microservices backend API gateway handling fast e-commerce transactions with payment gateway integration and Redis caching.",
-      longDescription: "High-performance backend service engineered with Node.js and Express. Complete with OpenAPI 3.0 Swagger documentation, rate limiting, and clean modular domain architecture.",
-      image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
-      tags: ["Node.js", "Express.js", "Redis", "Docker", "MongoDB", "Swagger"],
-      demoUrl: "https://example.com/demo-omniorder",
-      githubUrl: "https://github.com/syahbintang/omniorder-api",
-      featured: true
-    },
-    {
-      id: "proj-4",
-      title: "IPB Campus Lab Booking System",
+      id: "proj-eshbi",
+      title: "ESHBI",
       category: "Fullstack",
-      description: "Computer lab inventory management and reservation system for IPB University featuring automated schedule collision validation.",
-      longDescription: "Web-based laboratory reservation system facilitating seamless lab slot booking for students and faculty members without scheduling conflicts.",
-      image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
-      tags: ["React.js", "Tailwind CSS", "Express.js", "MySQL"],
-      demoUrl: "https://example.com/demo-lab-booking",
-      githubUrl: "https://github.com/syahbintang/ipb-lab-booking",
-      featured: false
+      description: "Official B2B contract manufacturing web portal for PT. Eshbi Putra Indonesia with BPOM & Halal compliance.",
+      longDescription: "ESHBI is an enterprise B2B web portal engineered for PT. Eshbi Putra Indonesia, a leading contract manufacturer established in 2019. The platform features all-in-one manufacturing service flows (formulation, design, BPOM/Halal registration, and distribution), interactive service navigators, and high-performance SEO architecture.",
+      image: "/project-eshbi.webp",
+      tags: ["Laravel", "PHP", "Tailwind CSS", "MySQL", "SEO Engine"],
+      demoUrl: "https://eshbi.id/",
+      featured: true
     }
   ],
 
   certifications: [
     {
-      id: "cert-1",
-      title: "Certified Fullstack Web Development",
-      issuer: "Kampus Merdeka x Dicoding Indonesia",
-      date: "December 2024",
-      credentialUrl: "https://dicoding.com/certificates/example1",
-      badgeImage: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=600&q=80",
-      skills: ["React.js", "Node.js", "RESTful API", "Clean Architecture"]
-    },
-    {
-      id: "cert-2",
-      title: "AWS Certified Cloud Practitioner",
-      issuer: "Amazon Web Services (AWS)",
-      date: "November 2024",
-      credentialUrl: "https://aws.amazon.com/verification",
-      badgeImage: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=600&q=80",
-      skills: ["Cloud Architecture", "EC2", "S3", "IAM", "Serverless"]
-    },
-    {
-      id: "cert-3",
-      title: "React Web Developer Expert Accreditation",
-      issuer: "Dicoding Indonesia",
-      date: "August 2024",
-      credentialUrl: "https://dicoding.com/certificates/example2",
-      badgeImage: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=600&q=80",
-      skills: ["Redux Toolkit", "React Testing Library", "PWA", "CI/CD"]
-    },
-    {
-      id: "cert-4",
-      title: "Google IT Automation with Python",
-      issuer: "Google / Coursera",
-      date: "May 2024",
-      credentialUrl: "https://coursera.org/verify/example3",
-      badgeImage: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=600&q=80",
-      skills: ["Python", "Git", "OS Automation", "Troubleshooting"]
+      id: "cert-bnsp-se",
+      title: "Software Engineer Occupation Certification",
+      scheme: "Skema Sertifikasi Okupasi Software Engineer",
+      issuer: "LSP Vokasi IPB • BNSP (Badan Nasional Sertifikasi Profesi)",
+      licenseNo: "BNSP-LSP-928-ID",
+      referenceNo: "380/LSP.928.2/VII/2026",
+      date: "July 23, 2026",
+      status: "Certified",
+      credentialUrl: "/surat-rekomendasi-bnsp-syahbintang.pdf",
+      skills: ["Software Engineering", "Full-Stack Development", "System Architecture", "Database Design", "Code Quality & Standards"]
     }
   ]
 };

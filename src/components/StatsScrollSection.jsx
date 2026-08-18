@@ -22,9 +22,9 @@ export const StatsScrollSection = () => {
 
   const stats = [
     {
-      num: "3.80",
-      label: "GPA (Out of 4.00)",
-      desc: "Software Engineering Degree — IPB University",
+      num: "IPB",
+      label: "Software Engineering Degree",
+      desc: "Institut Pertanian Bogor (IPB University) Graduate",
       x: x1,
       opacity: opacity1
     },
@@ -52,8 +52,6 @@ export const StatsScrollSection = () => {
 
           {/* Left Column Sticky Header */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-4">
-            <span className="font-mono text-xs text-[#c496ff] tracking-widest uppercase block mb-2 font-bold">// 05. TRACK RECORD & METRICS</span>
-
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f7f5f2] tracking-tight">
               Academic & <span className="text-[#c496ff]">Engineering Record</span>
             </h2>

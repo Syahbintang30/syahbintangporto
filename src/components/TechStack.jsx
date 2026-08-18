@@ -77,7 +77,7 @@ export const TechStack = () => {
       ></div>
 
       {/* Subtle Purple Glow */}
-      <div className="absolute top-1/2 right-10 -translate-y-1/2 w-[500px] h-[500px] bg-[#c496ff]/5 rounded-full blur-[140px] pointer-events-none"></div>
+      <div className="absolute top-1/2 right-10 -translate-y-1/2 w-[500px] h-[500px] bg-[#FACC15]/5 rounded-full blur-[140px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -87,27 +87,21 @@ export const TechStack = () => {
           {/* Left Column: Sticky Header & Info */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 space-y-6">
             
-            {/* Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-[#222226] border border-[#c496ff]/30 shadow-md">
-              <span className="w-2 h-2 rounded-full bg-[#c496ff] animate-pulse"></span>
-              <span className="font-mono text-xs text-[#c496ff] tracking-wider uppercase font-semibold">
-                // OUR TECHNOLOGIES
-              </span>
+            {/* Title & Subtitle */}
+            <div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#f7f5f2] tracking-tight leading-tight mb-4">
+                Tech Stack & <span className="text-[#FACC15]">Toolkit</span>
+              </h2>
+
+              <p className="text-sm sm:text-base text-[#929292] font-normal leading-relaxed max-w-md">
+                Technologies, frameworks, databases, and software engineering tools leveraged daily to build fast, scalable, and resilient web applications.
+              </p>
             </div>
 
-            {/* Title & Subtitle */}
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-[#f7f5f2] tracking-tight leading-[1.1]">
-              Full-stack & DevOps — <span className="text-[#c496ff]">engineered for scale.</span>
-            </h2>
-
-            <p className="text-sm sm:text-base text-[#929292] font-normal leading-relaxed max-w-md">
-              Technologies, frameworks, databases, and software engineering tools leveraged daily to build fast, scalable, and resilient web applications.
-            </p>
-
-            {/* Category Filter Pills */}
-            <div className="pt-4">
+            {/* Category Filter Buttons */}
+            <div className="pt-2">
               <span className="font-mono text-xs text-[#929292] tracking-wider uppercase block mb-3 font-semibold">
-                FILTER BY CATEGORY
+                Filter by Category
               </span>
               <div className="flex flex-wrap gap-2">
                 {categories.map((cat) => (
@@ -116,29 +110,13 @@ export const TechStack = () => {
                     onClick={() => setActiveCategory(cat)}
                     className={`px-4 py-2 rounded-xl text-xs font-mono font-semibold transition-all duration-300 uppercase tracking-wider relative ${
                       activeCategory === cat
-                        ? 'bg-[#c496ff] text-[#161618] shadow-lg shadow-[#c496ff]/20 font-bold'
+                        ? 'bg-[#FACC15] text-[#161618] shadow-lg shadow-[#FACC15]/20 font-bold'
                         : 'bg-[#222226]/80 text-[#929292] hover:text-[#f7f5f2] border border-white/10 hover:border-white/20'
                     }`}
                   >
                     {cat}
                   </button>
                 ))}
-              </div>
-            </div>
-
-            {/* Summary Stat Pill */}
-            <div className="pt-2">
-              <div className="p-4 rounded-2xl bg-[#222226]/60 border border-white/10 flex items-center justify-between max-w-md">
-                <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-xl bg-[#c496ff]/10 text-[#c496ff]">
-                    <Sparkles className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="font-mono text-xs font-bold text-[#f7f5f2]">Clean Architecture</div>
-                    <div className="text-[11px] font-mono text-[#929292]">Production-ready standards</div>
-                  </div>
-                </div>
-                <span className="font-mono text-xs text-[#a1d8c0] font-bold">100% READY</span>
               </div>
             </div>
 
@@ -164,7 +142,7 @@ export const TechStack = () => {
                       {/* Sub-Category Header Label */}
                       <div className="flex items-center gap-3">
                         <span className="font-mono text-xs font-bold text-[#a1d8c0] uppercase tracking-wider">
-                          // {categoryName}
+                          {categoryName}
                         </span>
                         <div className="flex-1 h-[1px] bg-white/10"></div>
                         <span className="font-mono text-[11px] text-[#929292]">
@@ -180,7 +158,7 @@ export const TechStack = () => {
                             <motion.div
                               key={tech.id}
                               variants={itemVariants}
-                              className="bg-[#222226]/90 backdrop-blur-md border border-white/10 hover:border-[#c496ff]/50 rounded-2xl p-3.5 px-4.5 flex items-center justify-between transition-all duration-300 hover:scale-[1.02] hover:shadow-xl group cursor-pointer"
+                              className="bg-[#222226]/90 backdrop-blur-md border border-white/10 hover:border-[#FACC15]/50 rounded-2xl p-3.5 px-4.5 flex items-center justify-between transition-all duration-300 hover:scale-[1.02] hover:shadow-xl group cursor-pointer"
                             >
                               <div className="flex items-center gap-3.5 min-w-0">
                                 {/* Colored Icon Container */}
@@ -193,13 +171,13 @@ export const TechStack = () => {
                                 >
                                   <IconComp 
                                     className="w-5 h-5 transition-colors" 
-                                    style={{ color: tech.color || '#c496ff' }} 
+                                    style={{ color: tech.color || '#FACC15' }} 
                                   />
                                 </div>
 
                                 {/* Tech Name */}
                                 <div className="truncate">
-                                  <h3 className="font-mono text-sm font-bold text-[#f7f5f2] group-hover:text-[#c496ff] transition-colors truncate">
+                                  <h3 className="font-mono text-sm font-bold text-[#f7f5f2] group-hover:text-[#FACC15] transition-colors truncate">
                                     {tech.name}
                                   </h3>
                                 </div>

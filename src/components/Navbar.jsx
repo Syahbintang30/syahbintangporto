@@ -22,7 +22,7 @@ export const Navbar = () => {
 
           {/* Left Standalone SB Box Logo */}
           <a href="#home" className="flex items-center group" title="Syah Bintang">
-            <div className="w-9 h-9 rounded-xl bg-[#f7f5f2] flex items-center justify-center text-[#161618] font-mono font-black text-xs tracking-tighter group-hover:bg-[#c496ff] transition-all shadow-md">
+            <div className="w-9 h-9 rounded-xl bg-[#f7f5f2] flex items-center justify-center text-[#161618] font-mono font-black text-xs tracking-tighter group-hover:bg-[#FACC15] transition-all shadow-md">
               SB
             </div>
           </a>
@@ -36,7 +36,7 @@ export const Navbar = () => {
                 className="hover:text-[#f7f5f2] transition-colors relative py-1 group/link"
               >
                 <span>{link.name}</span>
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#c496ff] group-hover/link:w-full transition-all duration-300"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#FACC15] group-hover/link:w-full transition-all duration-300"></span>
               </a>
             ))}
           </nav>
@@ -45,7 +45,7 @@ export const Navbar = () => {
           <div className="flex items-center gap-2">
             <a
               href="#contact"
-              className="px-4 sm:px-5 py-2 text-xs font-mono font-bold bg-[#f7f5f2] text-[#161618] hover:bg-[#c496ff] hover:text-[#161618] rounded-xl transition-all duration-300 shadow-md whitespace-nowrap"
+              className="px-4 sm:px-5 py-2 text-xs font-mono font-bold bg-[#f7f5f2] text-[#161618] hover:bg-[#FACC15] hover:text-[#161618] rounded-xl transition-all duration-300 shadow-md whitespace-nowrap"
             >
               Contact Me
             </a>
@@ -71,7 +71,7 @@ export const Navbar = () => {
                 key={link.name}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-3 font-mono text-sm font-bold text-[#f7f5f2] hover:text-[#c496ff] border-b border-white/5"
+                className="py-3 font-mono text-sm font-bold text-[#f7f5f2] hover:text-[#FACC15] border-b border-white/5"
               >
                 {link.name}
               </a>
@@ -82,7 +82,7 @@ export const Navbar = () => {
             <a
               href="#contact"
               onClick={() => setMenuOpen(false)}
-              className="w-full py-3 px-4 rounded-xl bg-[#f7f5f2] text-xs font-mono font-bold text-[#161618] hover:bg-[#c496ff] text-center transition-all shadow-md uppercase"
+              className="w-full py-3 px-4 rounded-xl bg-[#f7f5f2] text-xs font-mono font-bold text-[#161618] hover:bg-[#FACC15] text-center transition-all shadow-md uppercase"
             >
               Contact Syah Bintang
             </a>

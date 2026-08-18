@@ -1,5 +1,5 @@
 import React from 'react';
-import { X, ExternalLink, Github, Tag } from 'lucide-react';
+import { X, Globe, Tag } from 'lucide-react';
 
 export const ProjectModal = ({ project, onClose }) => {
   if (!project) return null;
@@ -20,7 +20,7 @@ export const ProjectModal = ({ project, onClose }) => {
 
         {/* Category Pill */}
         <div className="flex items-center gap-2 mb-3">
-          <span className="px-3 py-1 text-xs font-mono font-bold text-[#c496ff] bg-[#c496ff]/15 border border-[#c496ff]/30 rounded-full uppercase">
+          <span className="px-3 py-1 text-xs font-mono font-bold text-[#FACC15] bg-[#FACC15]/15 border border-[#FACC15]/30 rounded-full uppercase">
             {project.category}
           </span>
           {project.featured && (
@@ -61,9 +61,9 @@ export const ProjectModal = ({ project, onClose }) => {
             {project.tags?.map((tag, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1 text-xs font-mono text-[#c496ff] bg-[#18181b] border border-white/10 rounded-lg flex items-center gap-1.5"
+                className="px-3 py-1 text-xs font-mono text-[#FACC15] bg-[#18181b] border border-white/10 rounded-lg flex items-center gap-1.5"
               >
-                <Tag className="w-3 h-3 text-[#c496ff]" />
+                <Tag className="w-3 h-3 text-[#FACC15]" />
                 {tag}
               </span>
             ))}
@@ -77,22 +77,10 @@ export const ProjectModal = ({ project, onClose }) => {
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-blueprint-primary px-5 py-2.5 text-xs tracking-wider uppercase flex items-center gap-2"
+              className="btn-blueprint-primary px-6 py-3 text-xs tracking-wider uppercase flex items-center gap-2"
             >
-              <ExternalLink className="w-4 h-4" />
-              <span>Live Demo</span>
-            </a>
-          )}
-
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-blueprint-secondary px-5 py-2.5 text-xs tracking-wider uppercase flex items-center gap-2"
-            >
-              <Github className="w-4 h-4 text-[#c496ff]" />
-              <span>Source Code</span>
+              <Globe className="w-4 h-4" />
+              <span>Visit Live Website</span>
             </a>
           )}
         </div>

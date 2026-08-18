@@ -40,9 +40,8 @@ export const Contact = () => {
         
         {/* Section Header */}
         <div className="text-center mb-16">
-          <span className="font-mono text-xs text-[#c496ff] tracking-widest uppercase block mb-2 font-bold">// 07. LET'S TALK & COLLABORATE</span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#f7f5f2] tracking-tight">
-            Get In <span className="text-[#c496ff]">Touch</span>
+            Get In <span className="text-[#FACC15]">Touch</span>
           </h2>
           <p className="mt-3 text-[#929292] text-sm font-mono max-w-2xl mx-auto">
             Interested in hiring me as a Software Engineer or discussing custom engineering solutions? Feel free to reach out.
@@ -57,12 +56,12 @@ export const Contact = () => {
             {/* Email Card */}
             <div className="blueprint-card p-6 rounded-2xl flex items-center justify-between group">
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-[#c496ff]/10 border border-[#c496ff]/20 flex items-center justify-center text-[#c496ff]">
+                <div className="w-10 h-10 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/20 flex items-center justify-center text-[#FACC15]">
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="text-[10px] font-mono text-[#929292] uppercase block">OFFICIAL EMAIL</span>
-                  <a href={`mailto:${profile.email}`} className="text-xs sm:text-sm font-mono font-bold text-[#f7f5f2] hover:text-[#c496ff] transition-colors">
+                  <a href={`mailto:${profile.email}`} className="text-xs sm:text-sm font-mono font-bold text-[#f7f5f2] hover:text-[#FACC15] transition-colors">
                     {profile.email}
                   </a>
                 </div>
@@ -70,7 +69,7 @@ export const Contact = () => {
               <button
                 onClick={() => handleCopy(profile.email, 'email')}
                 className="p-2 text-[#929292] hover:text-[#f7f5f2] bg-[#18181b] rounded-lg border border-white/10"
-                title="Salin Email"
+                title="Copy Email"
               >
                 {copiedField === 'email' ? <Check className="w-4 h-4 text-[#a1d8c0]" /> : <Copy className="w-4 h-4" />}
               </button>
@@ -92,7 +91,7 @@ export const Contact = () => {
               <button
                 onClick={() => handleCopy(profile.phone, 'phone')}
                 className="p-2 text-[#929292] hover:text-[#f7f5f2] bg-[#18181b] rounded-lg border border-white/10"
-                title="Salin Phone"
+                title="Copy Phone"
               >
                 {copiedField === 'phone' ? <Check className="w-4 h-4 text-[#a1d8c0]" /> : <Copy className="w-4 h-4" />}
               </button>
@@ -100,7 +99,7 @@ export const Contact = () => {
 
             {/* Location Card */}
             <div className="blueprint-card p-6 rounded-2xl flex items-center gap-4">
-              <div className="w-10 h-10 rounded-xl bg-[#c496ff]/10 border border-[#c496ff]/20 flex items-center justify-center text-[#c496ff]">
+              <div className="w-10 h-10 rounded-xl bg-[#FACC15]/10 border border-[#FACC15]/20 flex items-center justify-center text-[#FACC15]">
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
@@ -117,18 +116,18 @@ export const Contact = () => {
                   href={profile.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2.5 px-3 bg-[#18181b] border border-white/10 hover:border-[#c496ff]/40 rounded-xl text-xs font-mono font-bold text-[#f7f5f2] flex items-center justify-center gap-2 hover:bg-[#222226] transition-all"
+                  className="flex-1 py-2.5 px-3 bg-[#18181b] border border-white/10 hover:border-[#FACC15]/40 rounded-xl text-xs font-mono font-bold text-[#f7f5f2] flex items-center justify-center gap-2 hover:bg-[#222226] transition-all"
                 >
-                  <Github className="w-4 h-4 text-[#c496ff]" />
+                  <Github className="w-4 h-4 text-[#FACC15]" />
                   <span>GITHUB</span>
                 </a>
                 <a
                   href={profile.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 py-2.5 px-3 bg-[#18181b] border border-white/10 hover:border-[#c496ff]/40 rounded-xl text-xs font-mono font-bold text-[#f7f5f2] flex items-center justify-center gap-2 hover:bg-[#222226] transition-all"
+                  className="flex-1 py-2.5 px-3 bg-[#18181b] border border-white/10 hover:border-[#FACC15]/40 rounded-xl text-xs font-mono font-bold text-[#f7f5f2] flex items-center justify-center gap-2 hover:bg-[#222226] transition-all"
                 >
-                  <Linkedin className="w-4 h-4 text-[#c496ff]" />
+                  <Linkedin className="w-4 h-4 text-[#FACC15]" />
                   <span>LINKEDIN</span>
                 </a>
               </div>
@@ -152,7 +151,7 @@ export const Contact = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <h3 className="text-lg font-bold text-[#f7f5f2] mb-6 flex items-center gap-2 font-mono">
                   <span>SEND DIRECT MESSAGE</span>
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#c496ff]"></span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#FACC15]"></span>
                 </h3>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -164,7 +163,7 @@ export const Contact = () => {
                       placeholder="John Doe"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#18181b] border border-white/10 text-[#f7f5f2] placeholder-[#929292]/50 text-xs font-mono focus:outline-none focus:border-[#c496ff]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#18181b] border border-white/10 text-[#f7f5f2] placeholder-[#929292]/50 text-xs font-mono focus:outline-none focus:border-[#FACC15]"
                     />
                   </div>
                   <div>
@@ -175,7 +174,7 @@ export const Contact = () => {
                       placeholder="john@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#18181b] border border-white/10 text-[#f7f5f2] placeholder-[#929292]/50 text-xs font-mono focus:outline-none focus:border-[#c496ff]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-[#18181b] border border-white/10 text-[#f7f5f2] placeholder-[#929292]/50 text-xs font-mono focus:outline-none focus:border-[#FACC15]"
                     />
                   </div>
                 </div>
@@ -187,7 +186,7 @@ export const Contact = () => {
                     placeholder="Software Engineer Job Opportunity / Project"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#18181b] border border-white/10 text-[#f7f5f2] placeholder-[#929292]/50 text-xs font-mono focus:outline-none focus:border-[#c496ff]"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#18181b] border border-white/10 text-[#f7f5f2] placeholder-[#929292]/50 text-xs font-mono focus:outline-none focus:border-[#FACC15]"
                   />
                 </div>
 
@@ -199,7 +198,7 @@ export const Contact = () => {
                     placeholder="Write details regarding job offer or project collaboration..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#18181b] border border-white/10 text-[#f7f5f2] placeholder-[#929292]/50 text-xs font-mono focus:outline-none focus:border-[#c496ff] resize-none"
+                    className="w-full px-4 py-2.5 rounded-xl bg-[#18181b] border border-white/10 text-[#f7f5f2] placeholder-[#929292]/50 text-xs font-mono focus:outline-none focus:border-[#FACC15] resize-none"
                   ></textarea>
                 </div>
 
