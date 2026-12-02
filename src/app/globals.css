@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #ededed;
+  --muted: #a1a1a1;
+  --border: #242424;
+  --card: #0a0a0a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-card: var(--card);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  background: #000;
+}
+
+body {
+  isolation: isolate;
+  background: transparent;
+  color: var(--foreground);
+}
+
+::selection {
+  background: #ededed;
+  color: #000;
+}
+
+/* "+" corner markers like nextjs.org */
+.cross {
+  position: absolute;
+  width: 21px;
+  height: 21px;
+  pointer-events: none;
+}
+.cross::before,
+.cross::after {
+  content: "";
+  position: absolute;
+  background: #6b6b6b;
+}
+.cross::before {
+  left: 10px;
+  top: 0;
+  width: 1px;
+  height: 21px;
+}
+.cross::after {
+  top: 10px;
+  left: 0;
+  height: 1px;
+  width: 21px;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, #161616 1px, transparent 1px),
+    linear-gradient(to bottom, #161616 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at top, #000 30%, transparent 75%);
+}
+
+.glow {
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    #2a8af6 0deg,
+    #a853ba 180deg,
+    #e92a67 360deg
+  );
+  filter: blur(90px);
+  opacity: 0.22;
+}
+
+/* top-down stage light, monochrome */
+.spotlight {
+  background: radial-gradient(
+    ellipse 50% 60% at 50% 0%,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+/* entrance: blur → sharp, staggered via animation-delay */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+.reveal {
+  animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}
+
+/* ---------- GitHub corner: Octocat waves ---------- */
+@keyframes octocat-wave {
+  0%, 100% { transform: rotate(0); }
+  20%, 60% { transform: rotate(-25deg); }
+  40%, 80% { transform: rotate(10deg); }
+}
+/* waves on its own every few seconds to catch the eye… */
+@keyframes octocat-idle {
+  0%, 82%, 100% { transform: rotate(0); }
+  86%, 94% { transform: rotate(-25deg); }
+  90%, 98% { transform: rotate(10deg); }
+}
+.github-corner .octo-arm { animation: octocat-idle 5s ease-in-out infinite; }
+/* …and eagerly on hover */
+.github-corner:hover .octo-arm { animation: octocat-wave 560ms ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .github-corner .octo-arm, .github-corner:hover .octo-arm { animation: none; }
+}
+
+/* ---------- floating hero cards ---------- */
+@keyframes card-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.card-float { animation: card-float 6s ease-in-out infinite; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(40px) scale(0.9); filter: blur(8px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.card-in { animation: card-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-float, .card-in { animation: none; }
+}
+
+/* ---------- poulo-style hero ---------- */
+.cloud {
+  position: absolute;
+  border-radius: 9999px;
+  background: rgba(150, 160, 180, 0.35);
+  filter: blur(40px);
+  animation: cloud-drift linear infinite alternate;
+}
+@keyframes cloud-drift {
+  from { transform: translateX(-60px); }
+  to { transform: translateX(60px); }
+}
+
+
+
+@keyframes word-in {
+  from { opacity: 0; filter: blur(14px); transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.word-in { animation: word-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-4px) scale(1.008); }
+}
+.avatar-breathe { animation: breathe 4.5s ease-in-out infinite; }
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud, .word-in, .avatar-breathe { animation: none; }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.menu-in { animation: menu-in 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* faint star dust behind the whole site so sections share the hero's atmosphere */
+.stardust {
+  background-color: #000;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,0.35), transparent 60%),
+    radial-gradient(1px 1px at 72% 34%, rgba(255,255,255,0.25), transparent 60%),
+    radial-gradient(1.5px 1.5px at 38% 72%, rgba(255,255,255,0.3), transparent 60%),
+    radial-gradient(1px 1px at 88% 82%, rgba(255,255,255,0.25), transparent 60%),
+    radial-gradient(1px 1px at 55% 8%, rgba(255,255,255,0.2), transparent 60%),
+    radial-gradient(1.5px 1.5px at 22% 52%, rgba(255,255,255,0.18), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, #10131a 0%, transparent 60%);
+  background-size: 420px 420px, 380px 380px, 520px 520px, 460px 460px, 340px 340px, 600px 600px, 100% 100%;
+}
+
+/* ---------- loading screen ---------- */
+html.is-loading .reveal,
+html.is-loading .card-in {
+  animation-play-state: paused;
+}
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 0.9s steps(1) infinite; }
+
+/* ---------- loader characters ---------- */
+@keyframes star-hop {
+  0%, 100% { transform: translateY(0) rotate(-8deg) scale(1, 1); }
+  10% { transform: translateY(0) scale(1.15, 0.85); }
+  45% { transform: translateY(-14px) rotate(10deg) scale(0.95, 1.08); }
+  80% { transform: translateY(0) rotate(-8deg) scale(1.1, 0.9); }
+}
+.star-hop { animation: star-hop 0.55s ease-in-out infinite; transform-origin: 50% 100%; }
+
+@keyframes star-caught {
+  0% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-22px) rotate(200deg) scale(1.2); }
+  100% { transform: translateY(-4px) rotate(360deg) scale(1); }
+}
+.star-caught { animation: star-caught 0.6s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+
+/* cat walk cycle: body bob + opposite-phase legs + tail sway */
+@keyframes cat-bob { 50% { transform: translateY(-1.5px); } }
+.cat-walk { animation: cat-bob 0.28s ease-in-out infinite; }
+
+@keyframes leg-a { 0%, 100% { transform: rotate(22deg); } 50% { transform: rotate(-22deg); } }
+@keyframes leg-b { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(22deg); } }
+.cat-leg-a path, .cat-leg-b path { transform-box: fill-box; transform-origin: 50% 0%; }
+.cat-walk .cat-leg-a path { animation: leg-a 0.28s ease-in-out infinite; }
+.cat-walk .cat-leg-b path { animation: leg-b 0.28s ease-in-out infinite; }
+
+@keyframes tail { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(14deg); } }
+.cat-tail { transform-box: fill-box; transform-origin: 100% 100%; animation: tail 0.9s ease-in-out infinite; }
+
+@keyframes cat-pounce {
+  0% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-16px) rotate(-14deg); }
+  100% { transform: translateY(0) rotate(0); }
+}
+.cat-pounce { animation: cat-pounce 0.5s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+
+/* static film grain (inline SVG noise, no animation) */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- restricted dialog ---------- */
+@keyframes restricted-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+.restricted-in { animation: restricted-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* shackle drops in and locks with a small bounce */
+@keyframes shackle-lock {
+  0% { transform: translateY(-3.5px); }
+  55% { transform: translateY(0.6px); }
+  75% { transform: translateY(-0.4px); }
+  100% { transform: translateY(0); }
+}
+.lock-shackle { animation: shackle-lock 0.6s 0.2s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .restricted-in, .lock-shackle { animation: none; }
+}
+
+/* growth chart on the trading card */
+@keyframes growth-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+.growth-line { animation: growth-draw 2.4s cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes dollar-float {
+  0% { opacity: 0; transform: translateY(6px); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-18px); }
+}
+.dollar-float { animation: dollar-float 3.6s ease-out infinite; transform-box: fill-box; }
+@media (prefers-reduced-motion: reduce) { .growth-line, .dollar-float { animation: none; } }
+
+/* ===================== Light theme =====================
+   Tailwind v4 utilities read colours from CSS variables, so light mode swaps
+   the variables: the neutral scale is mirrored and white/black trade places.
+   `.theme-dark` locks a subtree to the original dark values (app screens,
+   loader, charts) so it looks the same in both themes. */
+:root[data-theme="light"] {
+  --background: #f6f6f3;
+  --foreground: #121212;
+  --muted: #595959;
+  --border: #e2e2de;
+  --card: #ffffff;
+  --color-white: #000;
+  --color-black: #fff;
+  --color-neutral-50: oklch(14.5% 0 none);
+  --color-neutral-100: oklch(20.5% 0 none);
+  --color-neutral-200: oklch(26.9% 0 none);
+  --color-neutral-300: oklch(37.1% 0 none);
+  --color-neutral-400: oklch(43.9% 0 none);
+  --color-neutral-500: oklch(52% 0 none);
+  --color-neutral-600: oklch(62% 0 none);
+  --color-neutral-700: oklch(80% 0 none);
+  --color-neutral-800: oklch(90% 0 none);
+  --color-neutral-900: oklch(95% 0 none);
+  --color-neutral-950: oklch(98.5% 0 none);
+  color-scheme: light;
+}
+.theme-dark {
+  --background: #000000;
+  --foreground: #ededed;
+  --muted: #a1a1a1;
+  --border: #242424;
+  --card: #0a0a0a;
+  --color-white: #fff;
+  --color-black: #000;
+  --color-neutral-50: oklch(98.5% 0 none);
+  --color-neutral-100: oklch(97% 0 none);
+  --color-neutral-200: oklch(92.2% 0 none);
+  --color-neutral-300: oklch(87% 0 none);
+  --color-neutral-400: oklch(70.8% 0 none);
+  --color-neutral-500: oklch(55.6% 0 none);
+  --color-neutral-600: oklch(43.9% 0 none);
+  --color-neutral-700: oklch(37.1% 0 none);
+  --color-neutral-800: oklch(26.9% 0 none);
+  --color-neutral-900: oklch(20.5% 0 none);
+  --color-neutral-950: oklch(14.5% 0 none);
+}
+html { background: var(--background); transition: background-color 0.4s ease; }
+:root[data-theme="light"] .stardust {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(0,0,0,0.18), transparent 60%),
+    radial-gradient(1px 1px at 72% 34%, rgba(0,0,0,0.12), transparent 60%),
+    radial-gradient(1.5px 1.5px at 38% 72%, rgba(0,0,0,0.14), transparent 60%),
+    radial-gradient(1px 1px at 88% 82%, rgba(0,0,0,0.12), transparent 60%),
+    radial-gradient(ellipse at 50% 120%, #e9ebe6 0%, transparent 60%);
+}
+:root[data-theme="light"] .grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px);
+}
+:root[data-theme="light"] .spotlight {
+  background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(0,0,0,0.05) 0%, transparent 75%);
+}
+:root[data-theme="light"] .cloud { background: rgba(120, 130, 150, 0.28); }
+:root[data-theme="light"] ::selection { background: #121212; color: #fff; }
+
+
+
+/* ---------- guide cat in Work ---------- */
+@keyframes cat-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  20% { transform: translateY(2px) scale(1.06, 0.92); }
+  50% { transform: translateY(-12px) scale(0.96, 1.05); }
+  80% { transform: translateY(0) scale(1.04, 0.96); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+.cat-hop { animation: cat-hop 0.6s cubic-bezier(0.3, 0.7, 0.3, 1); transform-origin: 50% 100%; }
+
+@keyframes cat-tail-sway { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+.cat-tail-sway { transform-box: fill-box; transform-origin: 0% 100%; animation: cat-tail-sway 2.4s ease-in-out infinite; }
+
+@keyframes cat-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.cat-blink { transform-box: fill-box; transform-origin: center; animation: cat-blink 4.2s infinite; }
+
+@keyframes cat-wave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(10deg); } }
+.cat-wave { animation: cat-wave 1.1s ease-in-out infinite; }
+
+@keyframes cat-point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+.cat-point { animation: cat-point 1.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-hop, .cat-tail-sway, .cat-blink, .cat-wave, .cat-point { animation: none; }
+}
+
+@keyframes bubble-pop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  60% { transform: translateY(-2px) scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+.bubble-pop { animation: bubble-pop 0.4s 0.15s cubic-bezier(0.3, 0.7, 0.3, 1) both; transform-origin: 0% 100%; }
+@media (prefers-reduced-motion: reduce) { .bubble-pop { animation: none; } }
+
+/* Bintang in Stack */
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-8px) rotate(4deg); }
+}
+.mascot-float { animation: mascot-float 3.4s ease-in-out infinite; }
+@keyframes star-perch {
+  0% { transform: translateY(-10px) rotate(-30deg) scale(0.9); }
+  60% { transform: translateY(2px) rotate(8deg) scale(1.08, 0.94); }
+  100% { transform: none; }
+}
+.star-perch { animation: star-perch 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) { .mascot-float, .star-perch { animation: none; } }
+
+/* ---------- cat playing with words in About ---------- */
+.kitty-letter { transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.4, 1); }
+@keyframes cat-swat {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-35deg); }
+  60% { transform: rotate(18deg); }
+}
+.cat-swat { transform-box: fill-box; transform-origin: 0% 100%; animation: cat-swat 0.45s ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) { .kitty-letter { transition: none; } .cat-swat { animation: none; } }
+
+/* black cat in About */
+:root { --cat-rim: rgba(255, 255, 255, 0.5); }
+:root[data-theme="light"] { --cat-rim: rgba(0, 0, 0, 0); }
+@keyframes word-crack { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-1.5px) rotate(-1deg); } 75% { transform: translateX(1.5px) rotate(1deg); } }
+.word-crack { animation: word-crack 0.12s linear 3; }
+@keyframes cat-heart { from { opacity: 0; transform: translate(-50%, 0) scale(0.6); } 30% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -34px) scale(1.1); } }
+.cat-heart { animation: cat-heart 1.2s ease-out forwards; }
+@keyframes letter-drop { from { transform: translateY(-24px) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes purr-wave { 0%, 100% { opacity: 0.2; transform: translateY(0); } 50% { opacity: 0.8; transform: translateY(-2px); } }
+.purr-wave { animation: purr-wave 0.6s ease-in-out infinite; }
+@keyframes zzz { from { opacity: 0; transform: translate(0, 0); } 30% { opacity: 0.8; } to { opacity: 0; transform: translate(8px, -16px); } }
+.zzz { animation: zzz 2.2s ease-out infinite; }
+/* yellow hearts when the cat is petted */
+@keyframes kc-heart {
+  0% { opacity: 0; transform: translate(0, 4px) scale(0.5); }
+  25% { opacity: 1; transform: translate(0, -4px) scale(1); }
+  100% { opacity: 0; transform: translate(0, -26px) scale(1.15); }
+}
+.kc-heart { transform-box: fill-box; transform-origin: center; animation: kc-heart 1.3s ease-out forwards; filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.6)); }
