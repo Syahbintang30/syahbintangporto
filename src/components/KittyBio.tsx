@@ -296,7 +296,6 @@ export function KittyBio({ parts }: { parts: Part[] }) {
   }, [purring]);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setEnabled(true);
 
     let x = 70 + Math.random() * 60;

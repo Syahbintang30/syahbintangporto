@@ -187,11 +187,6 @@ export function Particles({ mode, light = false }: { mode: WeatherMode; light?: 
       }
     };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      frame();
-      return () => window.removeEventListener("resize", resize);
-    }
-
     let raf = 0;
     const loop = () => {
       frame();
@@ -230,7 +225,7 @@ export function WeatherScene() {
 
   // start from Depok's real weather
   useEffect(() => {
-    reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduced.current = false;
     const ctrl = new AbortController();
     fetch(API, { signal: ctrl.signal })
       .then((r) => r.json())

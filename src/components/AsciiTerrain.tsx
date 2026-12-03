@@ -137,7 +137,7 @@ export function AsciiTerrain() {
     window.addEventListener("pointermove", onMove);
 
     const timeline = buildTimeline();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = false;
     const CYCLE = CLIMB_S + SUMMIT_S + FADE_S;
 
     // the climber's clock pauses while he waves, so waving never skips ahead

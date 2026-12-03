@@ -104,11 +104,6 @@ body {
 .reveal {
   animation: reveal 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-@media (prefers-reduced-motion: reduce) {
-  .reveal {
-    animation: none;
-  }
-}
 
 /* ---------- GitHub corner: Octocat waves ---------- */
 @keyframes octocat-wave {
@@ -125,9 +120,6 @@ body {
 .github-corner .octo-arm { animation: octocat-idle 5s ease-in-out infinite; }
 /* …and eagerly on hover */
 .github-corner:hover .octo-arm { animation: octocat-wave 560ms ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) {
-  .github-corner .octo-arm, .github-corner:hover .octo-arm { animation: none; }
-}
 
 /* ---------- floating hero cards ---------- */
 @keyframes card-float {
@@ -142,9 +134,6 @@ body {
 }
 .card-in { animation: card-in 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
-@media (prefers-reduced-motion: reduce) {
-  .card-float, .card-in { animation: none; }
-}
 
 /* ---------- poulo-style hero ---------- */
 .cloud {
@@ -175,9 +164,6 @@ body {
 
 
 
-@media (prefers-reduced-motion: reduce) {
-  .cloud, .word-in, .avatar-breathe { animation: none; }
-}
 
 @keyframes menu-in {
   from { opacity: 0; transform: translateY(-6px) scale(0.98); }
@@ -263,9 +249,6 @@ html.is-loading .card-in {
   100% { transform: translateY(0); }
 }
 .lock-shackle { animation: shackle-lock 0.6s 0.2s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
-@media (prefers-reduced-motion: reduce) {
-  .restricted-in, .lock-shackle { animation: none; }
-}
 
 /* growth chart on the trading card */
 @keyframes growth-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
@@ -276,7 +259,6 @@ html.is-loading .card-in {
   100% { opacity: 0; transform: translateY(-18px); }
 }
 .dollar-float { animation: dollar-float 3.6s ease-out infinite; transform-box: fill-box; }
-@media (prefers-reduced-motion: reduce) { .growth-line, .dollar-float { animation: none; } }
 
 /* ===================== Light theme =====================
    Tailwind v4 utilities read colours from CSS variables, so light mode swaps
@@ -369,9 +351,6 @@ html { background: var(--background); transition: background-color 0.4s ease; }
 @keyframes cat-point { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
 .cat-point { animation: cat-point 1.4s ease-in-out infinite; }
 
-@media (prefers-reduced-motion: reduce) {
-  .cat-hop, .cat-tail-sway, .cat-blink, .cat-wave, .cat-point { animation: none; }
-}
 
 @keyframes bubble-pop {
   0% { opacity: 0; transform: translateY(6px) scale(0.9); }
@@ -379,7 +358,6 @@ html { background: var(--background); transition: background-color 0.4s ease; }
   100% { opacity: 1; transform: none; }
 }
 .bubble-pop { animation: bubble-pop 0.4s 0.15s cubic-bezier(0.3, 0.7, 0.3, 1) both; transform-origin: 0% 100%; }
-@media (prefers-reduced-motion: reduce) { .bubble-pop { animation: none; } }
 
 /* Bintang in Stack */
 @keyframes mascot-float {
@@ -393,7 +371,6 @@ html { background: var(--background); transition: background-color 0.4s ease; }
   100% { transform: none; }
 }
 .star-perch { animation: star-perch 0.5s cubic-bezier(0.3, 0.7, 0.3, 1); }
-@media (prefers-reduced-motion: reduce) { .mascot-float, .star-perch { animation: none; } }
 
 /* ---------- cat playing with words in About ---------- */
 .kitty-letter { transition: transform 0.55s cubic-bezier(0.3, 1.6, 0.4, 1); }
@@ -403,7 +380,6 @@ html { background: var(--background); transition: background-color 0.4s ease; }
   60% { transform: rotate(18deg); }
 }
 .cat-swat { transform-box: fill-box; transform-origin: 0% 100%; animation: cat-swat 0.45s ease-in-out 2; }
-@media (prefers-reduced-motion: reduce) { .kitty-letter { transition: none; } .cat-swat { animation: none; } }
 
 /* black cat in About */
 :root { --cat-rim: rgba(255, 255, 255, 0.5); }

@@ -120,11 +120,6 @@ export function Loader() {
     };
 
     // shows on every full page load / refresh (client-side navigation keeps the layout mounted, so it won't replay)
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      done();
-      return;
-    }
-
     document.body.style.overflow = "hidden";
     const start = performance.now();
     let loaded = document.readyState === "complete";
