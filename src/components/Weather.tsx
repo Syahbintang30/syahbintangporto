@@ -3,20 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/lib/useTheme";
 
-/** rain / clear night for dark mode, sunshine for light mode */
-export type WeatherMode = "rain" | "clear" | "sun";
+/** rain for dark mode, sunshine for light mode */
+export type WeatherMode = "rain" | "sun";
 
-const DARK_SCENES: { mode: WeatherMode; sky: string; cloud: number }[] = [
-  { mode: "rain", sky: "radial-gradient(ellipse at top,#1a2130 0%,#000 70%)", cloud: 0.6 },
-  { mode: "clear", sky: "radial-gradient(ellipse at top,#15171c 0%,#000 70%)", cloud: 0.15 },
-];
-
+const RAIN_SKY = "radial-gradient(ellipse at top,#1a2130 0%,#000 70%)";
 const SUN_SKY = "radial-gradient(ellipse 70% 60% at 82% 0%,#fdf1d4 0%,#f9f4e6 40%,#f6f6f3 75%)";
 
-const CYCLE_MS = 6000;
-const FADE_MS = 450;
+const FADE_MS = 900;
 
-// Depok, West Java — used to pick the first scene
+// Depok, West Java — shown as the live weather chip
 const API =
   "https://api.open-meteo.com/v1/forecast?latitude=-6.4025&longitude=106.7942&current=temperature_2m,weather_code&timezone=Asia%2FJakarta";
 
@@ -28,8 +23,6 @@ function describe(code: number): string {
   if (code >= 1) return "Cloudy";
   return "Clear";
 }
-
-const isRain = (code: number) => code >= 51;
 
 /* ---------------- particle canvas ---------------- */
 
@@ -56,7 +49,7 @@ export function Particles({ mode }: { mode: WeatherMode }) {
     resize();
     window.addEventListener("resize", resize);
 
-    const count = { rain: 260, clear: 160, sun: 28 }[mode];
+    const count = { rain: 260, sun: 28 }[mode];
     const spawn = (init: boolean): P => ({
       x: Math.random() * (w + 300),
       y: init ? Math.random() * h : -20,
@@ -122,14 +115,6 @@ export function Particles({ mode }: { mode: WeatherMode }) {
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(p.x - len * 0.18, p.y + len);
           ctx.stroke();
-        } else if (mode === "clear") {
-          p.t += 0.02;
-          p.y -= 0.05 * p.z;
-          const a = 0.12 + 0.45 * (0.5 + 0.5 * Math.sin(p.t));
-          ctx.fillStyle = `rgba(255,255,255,${a * p.z + 0.05})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 0.5 + 1.1 * p.z, 0, Math.PI * 2);
-          ctx.fill();
         } else {
           // sun: a few warm motes drifting up through the light
           p.t += 0.015;
@@ -174,82 +159,32 @@ export function Particles({ mode }: { mode: WeatherMode }) {
 
 export function WeatherScene() {
   const light = useTheme() === "light";
-  // clear night until Depok's live weather arrives
-  const [index, setIndex] = useState(1);
-  const [ready, setReady] = useState(false); // true once the loading screen is gone
-  const [visible, setVisible] = useState(true);
   const [live, setLive] = useState<{ temp: number; desc: string } | null>(null);
 
-  const goTo = (next: number) => {
-    setVisible(false);
-    setTimeout(() => {
-      setIndex(next);
-      setVisible(true);
-    }, FADE_MS);
-  };
-
-  // start from Depok's real weather
   useEffect(() => {
     const ctrl = new AbortController();
     fetch(API, { signal: ctrl.signal })
       .then((r) => r.json())
-      .then((d) => {
-        const code = d.current.weather_code;
-        setLive({ temp: Math.round(d.current.temperature_2m), desc: describe(code) });
-        setIndex(isRain(code) ? 0 : 1);
-      })
+      .then((d) => setLive({ temp: Math.round(d.current.temperature_2m), desc: describe(d.current.weather_code) }))
       .catch(() => {});
     return () => ctrl.abort();
   }, []);
 
-  // wait for the loading screen to finish before cycling
-  useEffect(() => {
-    const html = document.documentElement;
-    if (!html.classList.contains("is-loading")) return setReady(true);
-    const mo = new MutationObserver(() => {
-      if (!html.classList.contains("is-loading")) {
-        setReady(true);
-        mo.disconnect();
-      }
-    });
-    mo.observe(html, { attributes: true, attributeFilter: ["class"] });
-    return () => mo.disconnect();
-  }, []);
-
-  // dark mode: alternate rain and clear; light mode stays sunny
-  useEffect(() => {
-    if (!ready || light) return;
-    const id = setTimeout(() => goTo((index + 1) % DARK_SCENES.length), CYCLE_MS);
-    return () => clearTimeout(id);
-  }, [index, ready, light]);
-
-  const scene = DARK_SCENES[index];
-  const mode: WeatherMode = light ? "sun" : scene.mode;
+  const fade = { transitionDuration: `${FADE_MS}ms` };
 
   return (
     <>
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
-        {/* sky tints crossfade */}
-        {DARK_SCENES.map((s, i) => (
-          <div
-            key={s.mode}
-            className="absolute inset-0 transition-opacity duration-[900ms]"
-            style={{ background: s.sky, opacity: !light && i === index ? 1 : 0 }}
-          />
-        ))}
-        <div
-          className="absolute inset-0 transition-opacity duration-[900ms]"
-          style={{ background: SUN_SKY, opacity: light ? 1 : 0 }}
-        />
-        <div className="transition-opacity duration-[900ms]" style={{ opacity: light ? 0.15 : scene.cloud }}>
+        {/* sky tints crossfade with the theme */}
+        <div className="absolute inset-0 transition-opacity" style={{ ...fade, background: RAIN_SKY, opacity: light ? 0 : 1 }} />
+        <div className="absolute inset-0 transition-opacity" style={{ ...fade, background: SUN_SKY, opacity: light ? 1 : 0 }} />
+        <div className="transition-opacity" style={{ ...fade, opacity: light ? 0.15 : 0.6 }}>
           <span className="cloud left-[18%] top-[6%] h-24 w-72 [animation-duration:38s]" />
           <span className="cloud left-[52%] top-[18%] h-28 w-96 [animation-duration:46s] [animation-delay:-12s]" />
           <span className="cloud left-[66%] top-[4%] h-24 w-80 [animation-duration:52s] [animation-delay:-30s]" />
           <span className="cloud left-[34%] top-[24%] h-20 w-64 [animation-duration:41s] [animation-delay:-20s]" />
         </div>
-        <div className="absolute inset-0 transition-opacity ease-in-out" style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}>
-          <Particles key={mode} mode={mode} />
-        </div>
+        <Particles key={light ? "sun" : "rain"} mode={light ? "sun" : "rain"} />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
 
