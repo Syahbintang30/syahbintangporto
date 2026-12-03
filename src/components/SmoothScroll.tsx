@@ -48,8 +48,6 @@ export function SmoothScroll() {
   const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     const lenis = new Lenis({
       lerp: 0.075, // lower = heavier, more glide
       wheelMultiplier: 0.9,

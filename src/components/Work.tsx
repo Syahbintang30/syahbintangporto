@@ -29,7 +29,6 @@ export function Work() {
 
   // gentle parallax: each project visual drifts slower than its card
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const tick = () => {
       const vh = window.innerHeight;
