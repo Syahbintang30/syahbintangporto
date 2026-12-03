@@ -3,27 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/lib/useTheme";
 
-export type WeatherMode = "rain" | "storm" | "snow" | "stars" | "fireflies" | "meteors";
+/** rain / clear night for dark mode, sunshine for light mode */
+export type WeatherMode = "rain" | "clear" | "sun";
 
-const LIGHT_SKY: Record<WeatherMode, string> = {
-  rain: "radial-gradient(ellipse at top,#dde3ec 0%,#f6f6f3 70%)",
-  snow: "radial-gradient(ellipse at top,#e4e9f1 0%,#f6f6f3 70%)",
-  fireflies: "radial-gradient(ellipse at bottom,#e8eedf 0%,#f6f6f3 70%)",
-  storm: "radial-gradient(ellipse at top,#d4d9e2 0%,#f6f6f3 70%)",
-  meteors: "radial-gradient(ellipse at top,#e2e4f1 0%,#f6f6f3 70%)",
-  stars: "radial-gradient(ellipse at top,#e9eaee 0%,#f6f6f3 70%)",
-};
-
-const SCENES: { mode: WeatherMode; label: string; sky: string; cloud: number }[] = [
-  { mode: "rain", label: "Rain", sky: "radial-gradient(ellipse at top,#1a2130 0%,#000 70%)", cloud: 0.6 },
-  { mode: "snow", label: "Snow", sky: "radial-gradient(ellipse at top,#1d2430 0%,#000 70%)", cloud: 0.4 },
-  { mode: "fireflies", label: "Fireflies", sky: "radial-gradient(ellipse at bottom,#121a10 0%,#000 70%)", cloud: 0.1 },
-  { mode: "storm", label: "Thunderstorm", sky: "radial-gradient(ellipse at top,#171a22 0%,#000 70%)", cloud: 0.85 },
-  { mode: "meteors", label: "Meteor shower", sky: "radial-gradient(ellipse at top,#10142a 0%,#000 70%)", cloud: 0.05 },
-  { mode: "stars", label: "Starry night", sky: "radial-gradient(ellipse at top,#15171c 0%,#000 70%)", cloud: 0.2 },
+const DARK_SCENES: { mode: WeatherMode; sky: string; cloud: number }[] = [
+  { mode: "rain", sky: "radial-gradient(ellipse at top,#1a2130 0%,#000 70%)", cloud: 0.6 },
+  { mode: "clear", sky: "radial-gradient(ellipse at top,#15171c 0%,#000 70%)", cloud: 0.15 },
 ];
 
-const CYCLE_MS = 3000;
+const SUN_SKY = "radial-gradient(ellipse 70% 60% at 82% 0%,#fdf1d4 0%,#f9f4e6 40%,#f6f6f3 75%)";
+
+const CYCLE_MS = 6000;
 const FADE_MS = 450;
 
 // Depok, West Java — used to pick the first scene
@@ -39,22 +29,13 @@ function describe(code: number): string {
   return "Clear";
 }
 
-function modeFromCode(code: number): WeatherMode {
-  if (code >= 95) return "storm";
-  if ((code >= 51 && code <= 67) || (code >= 80 && code <= 82)) return "rain";
-  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return "snow";
-  return "stars";
-}
+const isRain = (code: number) => code >= 51;
 
 /* ---------------- particle canvas ---------------- */
 
-type P = { x: number; y: number; z: number; t: number; vx: number; vy: number; life: number };
+type P = { x: number; y: number; z: number; t: number; vx: number; vy: number };
 
-export function Particles({ mode, light = false }: { mode: WeatherMode; light?: boolean }) {
-  // ink colours per theme: light skies need dark particles
-  const INK = light
-    ? { flash: "60,70,90", rain: "70,90,120", snow: "120,140,170", fly: "202,138,4", star: "40,40,48", meteor: "40,40,60" }
-    : { flash: "220,230,255", rain: "200,210,230", snow: "255,255,255", fly: "250,230,140", star: "255,255,255", meteor: "255,255,255" };
+export function Particles({ mode }: { mode: WeatherMode }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -75,114 +56,101 @@ export function Particles({ mode, light = false }: { mode: WeatherMode; light?: 
     resize();
     window.addEventListener("resize", resize);
 
-    const count = { rain: 260, storm: 420, snow: 190, stars: 160, fireflies: 45, meteors: 150 }[mode];
+    const count = { rain: 260, clear: 160, sun: 28 }[mode];
     const spawn = (init: boolean): P => ({
       x: Math.random() * (w + 300),
       y: init ? Math.random() * h : -20,
       z: Math.random() * 0.8 + 0.2,
       t: Math.random() * Math.PI * 2,
-      vx: (Math.random() - 0.5) * 0.6,
-      vy: (Math.random() - 0.5) * 0.6,
-      life: 0,
+      vx: (Math.random() - 0.5) * 0.25,
+      vy: -(Math.random() * 0.15 + 0.05),
     });
     const ps = Array.from({ length: count }, () => spawn(true));
-    if (mode === "fireflies") ps.forEach((p) => (p.x = Math.random() * w));
+    if (mode === "sun") ps.forEach((p) => (p.x = Math.random() * w));
 
-    // shooting stars for "meteors"
-    const meteors: P[] = [];
-    let flash = 0; // storm lightning
+    let time = 0;
+
+    const drawSun = () => {
+      // soft sun just off the top-right corner, with slowly turning rays
+      const sx = w * 0.84;
+      const sy = -h * 0.04;
+      const pulse = 1 + Math.sin(time * 0.6) * 0.03;
+      const r = Math.min(w, h) * 0.55 * pulse;
+
+      const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
+      glow.addColorStop(0, "rgba(255,214,120,0.55)");
+      glow.addColorStop(0.18, "rgba(255,214,120,0.28)");
+      glow.addColorStop(0.5, "rgba(255,226,160,0.1)");
+      glow.addColorStop(1, "rgba(255,230,170,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.translate(sx, sy);
+      ctx.rotate(time * 0.03);
+      const rays = 12;
+      const len = r * 1.6;
+      for (let i = 0; i < rays; i++) {
+        ctx.rotate((Math.PI * 2) / rays);
+        const g = ctx.createLinearGradient(0, 0, len, 0);
+        g.addColorStop(0, "rgba(255,210,110,0.14)");
+        g.addColorStop(1, "rgba(255,210,110,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(len, -len * 0.06);
+        ctx.lineTo(len, len * 0.06);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    };
 
     const frame = () => {
+      time += 1 / 60;
       ctx.clearRect(0, 0, w, h);
-
-      if (mode === "storm") {
-        if (Math.random() < 0.004) flash = 1;
-        if (flash > 0) {
-          ctx.fillStyle = `rgba(${INK.flash},${flash * 0.14})`;
-          ctx.fillRect(0, 0, w, h);
-          flash -= 0.06;
-        }
-      }
+      if (mode === "sun") drawSun();
 
       for (const p of ps) {
-        switch (mode) {
-          case "rain":
-          case "storm": {
-            const fast = mode === "storm" ? 1.45 : 1;
-            p.y += (13 * p.z + 4) * fast;
-            p.x -= (mode === "storm" ? 6 : 2.4) * p.z;
-            const len = 16 * p.z * fast;
-            ctx.strokeStyle = `rgba(${INK.rain},${0.1 + 0.3 * p.z})`;
-            ctx.lineWidth = p.z > 0.7 ? 1.2 : 0.8;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p.x - len * (mode === "storm" ? 0.4 : 0.18), p.y + len);
-            ctx.stroke();
-            break;
-          }
-          case "snow":
-            p.t += 0.012;
-            p.y += 0.35 + 0.9 * p.z;
-            p.x += Math.sin(p.t) * 0.45 * p.z;
-            ctx.fillStyle = `rgba(${INK.snow},${0.25 + 0.6 * p.z})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 0.8 + 2 * p.z, 0, Math.PI * 2);
-            ctx.fill();
-            break;
-          case "fireflies": {
-            p.t += 0.03;
-            p.vx += (Math.random() - 0.5) * 0.05;
-            p.vy += (Math.random() - 0.5) * 0.05;
-            p.vx *= 0.98;
-            p.vy *= 0.98;
-            p.x += p.vx;
-            p.y += p.vy - 0.05;
-            if (p.x < 0) p.x = w;
-            if (p.x > w) p.x = 0;
-            const a = Math.max(0, Math.sin(p.t)) * (0.5 + 0.5 * p.z);
-            const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 10 * p.z + 4);
-            g.addColorStop(0, `rgba(${INK.fly},${a})`);
-            g.addColorStop(1, `rgba(${INK.fly},0)`);
-            ctx.fillStyle = g;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 10 * p.z + 4, 0, Math.PI * 2);
-            ctx.fill();
-            break;
-          }
-          default: {
-            // stars + meteors background
-            p.t += 0.02;
-            p.y -= 0.05 * p.z;
-            const a = 0.12 + 0.45 * (0.5 + 0.5 * Math.sin(p.t));
-            ctx.fillStyle = `rgba(${INK.star},${a * p.z + 0.05})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, 0.5 + 1.1 * p.z, 0, Math.PI * 2);
-            ctx.fill();
-          }
+        if (mode === "rain") {
+          p.y += 13 * p.z + 4;
+          p.x -= 2.4 * p.z;
+          const len = 16 * p.z;
+          ctx.strokeStyle = `rgba(200,210,230,${0.1 + 0.3 * p.z})`;
+          ctx.lineWidth = p.z > 0.7 ? 1.2 : 0.8;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - len * 0.18, p.y + len);
+          ctx.stroke();
+        } else if (mode === "clear") {
+          p.t += 0.02;
+          p.y -= 0.05 * p.z;
+          const a = 0.12 + 0.45 * (0.5 + 0.5 * Math.sin(p.t));
+          ctx.fillStyle = `rgba(255,255,255,${a * p.z + 0.05})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 0.5 + 1.1 * p.z, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // sun: a few warm motes drifting up through the light
+          p.t += 0.015;
+          p.x += p.vx + Math.sin(p.t) * 0.15;
+          p.y += p.vy;
+          if (p.x < 0) p.x = w;
+          if (p.x > w) p.x = 0;
+          const a = (0.25 + 0.35 * (0.5 + 0.5 * Math.sin(p.t * 1.3))) * p.z;
+          const rad = 1.5 + 3 * p.z;
+          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 2.5);
+          g.addColorStop(0, `rgba(230,170,60,${a})`);
+          g.addColorStop(1, "rgba(230,170,60,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad * 2.5, 0, Math.PI * 2);
+          ctx.fill();
         }
         if (p.y > h + 20 || p.x < -60) Object.assign(p, spawn(false));
-        if (p.y < -20) p.y = h + 10;
-      }
-
-      if (mode === "meteors") {
-        if (Math.random() < 0.035 && meteors.length < 4) {
-          meteors.push({ x: Math.random() * w * 0.9 + w * 0.2, y: Math.random() * h * 0.4, z: 1, t: 0, vx: -9, vy: 4.5, life: 1 });
-        }
-        for (let i = meteors.length - 1; i >= 0; i--) {
-          const m = meteors[i];
-          m.x += m.vx;
-          m.y += m.vy;
-          m.life -= 0.018;
-          const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 12, m.y - m.vy * 12);
-          g.addColorStop(0, `rgba(${INK.meteor},${m.life})`);
-          g.addColorStop(1, `rgba(${INK.meteor},0)`);
-          ctx.strokeStyle = g;
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(m.x, m.y);
-          ctx.lineTo(m.x - m.vx * 12, m.y - m.vy * 12);
-          ctx.stroke();
-          if (m.life <= 0) meteors.splice(i, 1);
+        if (p.y < -20) {
+          p.y = h + 10;
+          if (mode === "sun") p.x = Math.random() * w;
         }
       }
     };
@@ -197,23 +165,20 @@ export function Particles({ mode, light = false }: { mode: WeatherMode; light?: 
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, light]);
+  }, [mode]);
 
   return <canvas ref={ref} className="absolute inset-0 size-full" aria-hidden />;
 }
 
-/* ---------------- scene: sky + clouds + particles + switcher ---------------- */
+/* ---------------- scene: sky + clouds + particles ---------------- */
 
 export function WeatherScene() {
   const light = useTheme() === "light";
-  // starry night until Depok's live weather arrives
-  const [index, setIndex] = useState(SCENES.length - 1);
+  // clear night until Depok's live weather arrives
+  const [index, setIndex] = useState(1);
   const [ready, setReady] = useState(false); // true once the loading screen is gone
   const [visible, setVisible] = useState(true);
-  const auto = true;
   const [live, setLive] = useState<{ temp: number; desc: string } | null>(null);
-  const reduced = useRef(false);
 
   const goTo = (next: number) => {
     setVisible(false);
@@ -225,14 +190,13 @@ export function WeatherScene() {
 
   // start from Depok's real weather
   useEffect(() => {
-    reduced.current = false;
     const ctrl = new AbortController();
     fetch(API, { signal: ctrl.signal })
       .then((r) => r.json())
       .then((d) => {
-        setLive({ temp: Math.round(d.current.temperature_2m), desc: describe(d.current.weather_code) });
-        const i = SCENES.findIndex((s) => s.mode === modeFromCode(d.current.weather_code));
-        if (i >= 0) setIndex(i);
+        const code = d.current.weather_code;
+        setLive({ temp: Math.round(d.current.temperature_2m), desc: describe(code) });
+        setIndex(isRain(code) ? 0 : 1);
       })
       .catch(() => {});
     return () => ctrl.abort();
@@ -252,36 +216,41 @@ export function WeatherScene() {
     return () => mo.disconnect();
   }, []);
 
-  // auto-cycle scenes
+  // dark mode: alternate rain and clear; light mode stays sunny
   useEffect(() => {
-    if (!ready || !auto || reduced.current) return;
-    const id = setTimeout(() => goTo((index + 1) % SCENES.length), CYCLE_MS);
+    if (!ready || light) return;
+    const id = setTimeout(() => goTo((index + 1) % DARK_SCENES.length), CYCLE_MS);
     return () => clearTimeout(id);
-  }, [index, auto, ready]);
+  }, [index, ready, light]);
 
-  const scene = SCENES[index];
+  const scene = DARK_SCENES[index];
+  const mode: WeatherMode = light ? "sun" : scene.mode;
 
   return (
     <>
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
         {/* sky tints crossfade */}
-        {SCENES.map((s, i) => (
+        {DARK_SCENES.map((s, i) => (
           <div
             key={s.mode}
             className="absolute inset-0 transition-opacity duration-[900ms]"
-            style={{ background: light ? LIGHT_SKY[s.mode] : s.sky, opacity: i === index ? 1 : 0 }}
+            style={{ background: s.sky, opacity: !light && i === index ? 1 : 0 }}
           />
         ))}
-        <div className="transition-opacity duration-[900ms]" style={{ opacity: scene.cloud }}>
+        <div
+          className="absolute inset-0 transition-opacity duration-[900ms]"
+          style={{ background: SUN_SKY, opacity: light ? 1 : 0 }}
+        />
+        <div className="transition-opacity duration-[900ms]" style={{ opacity: light ? 0.15 : scene.cloud }}>
           <span className="cloud left-[18%] top-[6%] h-24 w-72 [animation-duration:38s]" />
           <span className="cloud left-[52%] top-[18%] h-28 w-96 [animation-duration:46s] [animation-delay:-12s]" />
           <span className="cloud left-[66%] top-[4%] h-24 w-80 [animation-duration:52s] [animation-delay:-30s]" />
           <span className="cloud left-[34%] top-[24%] h-20 w-64 [animation-duration:41s] [animation-delay:-20s]" />
         </div>
         <div className="absolute inset-0 transition-opacity ease-in-out" style={{ opacity: visible ? 1 : 0, transitionDuration: `${FADE_MS}ms` }}>
-          <Particles key={`${scene.mode}-${light}`} mode={scene.mode} light={light} />
+          <Particles key={mode} mode={mode} />
         </div>
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
 
       {/* real weather in Depok — kept separate from the decorative effect */}
@@ -290,7 +259,6 @@ export function WeatherScene() {
           Depok · {live.temp}°C · {live.desc}
         </div>
       )}
-
     </>
   );
 }

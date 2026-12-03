@@ -315,6 +315,7 @@ html { background: var(--background); transition: background-color 0.4s ease; }
     radial-gradient(1.5px 1.5px at 38% 72%, rgba(0,0,0,0.14), transparent 60%),
     radial-gradient(1px 1px at 88% 82%, rgba(0,0,0,0.12), transparent 60%),
     radial-gradient(ellipse at 50% 120%, #e9ebe6 0%, transparent 60%);
+  background-size: 420px 420px, 380px 380px, 520px 520px, 460px 460px, 100% 100%;
 }
 :root[data-theme="light"] .grid-bg {
   background-image:
