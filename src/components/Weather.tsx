@@ -3,11 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { useTheme } from "@/lib/useTheme";
 
-/** rain for dark mode, sunshine for light mode */
-export type WeatherMode = "rain" | "sun";
+/** rain for dark mode, soft shine for light mode */
+export type WeatherMode = "rain" | "shine";
 
 const RAIN_SKY = "radial-gradient(ellipse at top,#1a2130 0%,#000 70%)";
-const SUN_SKY = "radial-gradient(ellipse 70% 60% at 82% 0%,#fdf1d4 0%,#f9f4e6 40%,#f6f6f3 75%)";
+const SHINE_SKY = "radial-gradient(ellipse 80% 60% at 50% 0%,#ffffff 0%,#fbfaf7 40%,#f6f6f3 75%)";
 
 const FADE_MS = 900;
 
@@ -49,7 +49,7 @@ export function Particles({ mode }: { mode: WeatherMode }) {
     resize();
     window.addEventListener("resize", resize);
 
-    const count = { rain: 260, sun: 28 }[mode];
+    const count = { rain: 260, shine: 34 }[mode];
     const spawn = (init: boolean): P => ({
       x: Math.random() * (w + 300),
       y: init ? Math.random() * h : -20,
@@ -59,50 +59,29 @@ export function Particles({ mode }: { mode: WeatherMode }) {
       vy: -(Math.random() * 0.15 + 0.05),
     });
     const ps = Array.from({ length: count }, () => spawn(true));
-    if (mode === "sun") ps.forEach((p) => (p.x = Math.random() * w));
+    if (mode === "shine") ps.forEach((p) => (p.x = Math.random() * w));
 
-    let time = 0;
-
-    const drawSun = () => {
-      // soft sun just off the top-right corner, with slowly turning rays
-      const sx = w * 0.84;
-      const sy = -h * 0.04;
-      const pulse = 1 + Math.sin(time * 0.6) * 0.03;
-      const r = Math.min(w, h) * 0.55 * pulse;
-
-      const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, r);
-      glow.addColorStop(0, "rgba(255,214,120,0.55)");
-      glow.addColorStop(0.18, "rgba(255,214,120,0.28)");
-      glow.addColorStop(0.5, "rgba(255,226,160,0.1)");
-      glow.addColorStop(1, "rgba(255,230,170,0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.save();
-      ctx.translate(sx, sy);
-      ctx.rotate(time * 0.03);
-      const rays = 12;
-      const len = r * 1.6;
-      for (let i = 0; i < rays; i++) {
-        ctx.rotate((Math.PI * 2) / rays);
-        const g = ctx.createLinearGradient(0, 0, len, 0);
-        g.addColorStop(0, "rgba(255,210,110,0.14)");
-        g.addColorStop(1, "rgba(255,210,110,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(len, -len * 0.06);
-        ctx.lineTo(len, len * 0.06);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
+    // a four-point glint, like light catching a surface
+    const glint = (x: number, y: number, r: number, a: number) => {
+      ctx.fillStyle = `rgba(196,178,140,${a})`;
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.quadraticCurveTo(x, y, x, y + r);
+      ctx.quadraticCurveTo(x, y, x - r, y);
+      ctx.quadraticCurveTo(x, y, x, y - r);
+      ctx.fill();
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r * 1.6);
+      g.addColorStop(0, `rgba(214,200,170,${a * 0.5})`);
+      g.addColorStop(1, "rgba(214,200,170,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, r * 1.6, 0, Math.PI * 2);
+      ctx.fill();
     };
 
     const frame = () => {
-      time += 1 / 60;
       ctx.clearRect(0, 0, w, h);
-      if (mode === "sun") drawSun();
 
       for (const p of ps) {
         if (mode === "rain") {
@@ -116,26 +95,19 @@ export function Particles({ mode }: { mode: WeatherMode }) {
           ctx.lineTo(p.x - len * 0.18, p.y + len);
           ctx.stroke();
         } else {
-          // sun: a few warm motes drifting up through the light
-          p.t += 0.015;
-          p.x += p.vx + Math.sin(p.t) * 0.15;
-          p.y += p.vy;
+          // shine: glints that slowly twinkle while drifting upward
+          p.t += 0.012 + 0.01 * p.z;
+          p.x += p.vx * 0.5;
+          p.y += p.vy * 0.6;
           if (p.x < 0) p.x = w;
           if (p.x > w) p.x = 0;
-          const a = (0.25 + 0.35 * (0.5 + 0.5 * Math.sin(p.t * 1.3))) * p.z;
-          const rad = 1.5 + 3 * p.z;
-          const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, rad * 2.5);
-          g.addColorStop(0, `rgba(230,170,60,${a})`);
-          g.addColorStop(1, "rgba(230,170,60,0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, rad * 2.5, 0, Math.PI * 2);
-          ctx.fill();
+          const tw = Math.max(0, Math.sin(p.t));
+          glint(p.x, p.y, (2.5 + 5 * p.z) * (0.6 + 0.4 * tw), tw * tw * (0.25 + 0.4 * p.z));
         }
         if (p.y > h + 20 || p.x < -60) Object.assign(p, spawn(false));
         if (p.y < -20) {
           p.y = h + 10;
-          if (mode === "sun") p.x = Math.random() * w;
+          if (mode === "shine") p.x = Math.random() * w;
         }
       }
     };
@@ -177,14 +149,14 @@ export function WeatherScene() {
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden>
         {/* sky tints crossfade with the theme */}
         <div className="absolute inset-0 transition-opacity" style={{ ...fade, background: RAIN_SKY, opacity: light ? 0 : 1 }} />
-        <div className="absolute inset-0 transition-opacity" style={{ ...fade, background: SUN_SKY, opacity: light ? 1 : 0 }} />
+        <div className="absolute inset-0 transition-opacity" style={{ ...fade, background: SHINE_SKY, opacity: light ? 1 : 0 }} />
         <div className="transition-opacity" style={{ ...fade, opacity: light ? 0.15 : 0.6 }}>
           <span className="cloud left-[18%] top-[6%] h-24 w-72 [animation-duration:38s]" />
           <span className="cloud left-[52%] top-[18%] h-28 w-96 [animation-duration:46s] [animation-delay:-12s]" />
           <span className="cloud left-[66%] top-[4%] h-24 w-80 [animation-duration:52s] [animation-delay:-30s]" />
           <span className="cloud left-[34%] top-[24%] h-20 w-64 [animation-duration:41s] [animation-delay:-20s]" />
         </div>
-        <Particles key={light ? "sun" : "rain"} mode={light ? "sun" : "rain"} />
+        <Particles key={light ? "shine" : "rain"} mode={light ? "shine" : "rain"} />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
 
