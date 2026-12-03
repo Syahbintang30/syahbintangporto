@@ -7,7 +7,7 @@ import { useTheme } from "@/lib/useTheme";
 export type WeatherMode = "rain" | "shine";
 
 const RAIN_SKY = "radial-gradient(ellipse at top,#1a2130 0%,#000 70%)";
-const SHINE_SKY = "radial-gradient(ellipse 80% 60% at 50% 0%,#ffffff 0%,#fbfaf7 40%,#f6f6f3 75%)";
+const SHINE_SKY = "radial-gradient(ellipse 75% 65% at 85% 0%,#f3ead6 0%,#f5f0e4 35%,#f6f6f3 75%)";
 
 const FADE_MS = 900;
 
@@ -49,7 +49,7 @@ export function Particles({ mode }: { mode: WeatherMode }) {
     resize();
     window.addEventListener("resize", resize);
 
-    const count = { rain: 260, shine: 34 }[mode];
+    const count = { rain: 260, shine: 40 }[mode];
     const spawn = (init: boolean): P => ({
       x: Math.random() * (w + 300),
       y: init ? Math.random() * h : -20,
@@ -63,7 +63,7 @@ export function Particles({ mode }: { mode: WeatherMode }) {
 
     // a four-point glint, like light catching a surface
     const glint = (x: number, y: number, r: number, a: number) => {
-      ctx.fillStyle = `rgba(196,178,140,${a})`;
+      ctx.fillStyle = `rgba(176,150,98,${a})`;
       ctx.beginPath();
       ctx.moveTo(x, y - r);
       ctx.quadraticCurveTo(x, y, x + r, y);
@@ -72,16 +72,57 @@ export function Particles({ mode }: { mode: WeatherMode }) {
       ctx.quadraticCurveTo(x, y, x, y - r);
       ctx.fill();
       const g = ctx.createRadialGradient(x, y, 0, x, y, r * 1.6);
-      g.addColorStop(0, `rgba(214,200,170,${a * 0.5})`);
-      g.addColorStop(1, "rgba(214,200,170,0)");
+      g.addColorStop(0, `rgba(205,185,140,${a * 0.5})`);
+      g.addColorStop(1, "rgba(205,185,140,0)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(x, y, r * 1.6, 0, Math.PI * 2);
       ctx.fill();
     };
 
+    // soft light from the top-right: a gentle bloom and a few wide, swaying beams (no sun disc)
+    let time = 0;
+    const drawLight = () => {
+      const sx = w * 0.88;
+      const sy = -h * 0.15;
+      const r = Math.max(w, h) * 0.75;
+      const breathe = 0.85 + 0.15 * Math.sin(time * 0.5);
+
+      const bloom = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 0.7);
+      bloom.addColorStop(0, `rgba(232,214,176,${0.45 * breathe})`);
+      bloom.addColorStop(0.4, `rgba(236,222,190,${0.18 * breathe})`);
+      bloom.addColorStop(1, "rgba(236,222,190,0)");
+      ctx.fillStyle = bloom;
+      ctx.fillRect(0, 0, w, h);
+
+      const beams = [
+        { a: 2.05, wd: 0.07, sp: 0.21 },
+        { a: 2.35, wd: 0.05, sp: 0.17 },
+        { a: 2.6, wd: 0.09, sp: 0.13 },
+        { a: 2.9, wd: 0.05, sp: 0.19 },
+      ];
+      ctx.save();
+      ctx.translate(sx, sy);
+      for (const b of beams) {
+        const ang = b.a + Math.sin(time * b.sp) * 0.04;
+        const alpha = 0.12 + 0.08 * Math.sin(time * b.sp * 2 + b.a);
+        const g = ctx.createLinearGradient(0, 0, Math.cos(ang) * r * 1.4, Math.sin(ang) * r * 1.4);
+        g.addColorStop(0, `rgba(226,206,162,${alpha})`);
+        g.addColorStop(1, "rgba(226,206,162,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, r * 1.4, ang - b.wd, ang + b.wd);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    };
+
     const frame = () => {
+      time += 1 / 60;
       ctx.clearRect(0, 0, w, h);
+      if (mode === "shine") drawLight();
 
       for (const p of ps) {
         if (mode === "rain") {
@@ -102,7 +143,7 @@ export function Particles({ mode }: { mode: WeatherMode }) {
           if (p.x < 0) p.x = w;
           if (p.x > w) p.x = 0;
           const tw = Math.max(0, Math.sin(p.t));
-          glint(p.x, p.y, (2.5 + 5 * p.z) * (0.6 + 0.4 * tw), tw * tw * (0.25 + 0.4 * p.z));
+          glint(p.x, p.y, (3 + 6 * p.z) * (0.6 + 0.4 * tw), tw * tw * (0.4 + 0.45 * p.z));
         }
         if (p.y > h + 20 || p.x < -60) Object.assign(p, spawn(false));
         if (p.y < -20) {
