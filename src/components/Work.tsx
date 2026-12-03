@@ -153,7 +153,7 @@ export function Work() {
                   ref={(el) => {
                     refs.current[i] = el;
                   }}
-                  className={`snap-project group ${panel} scroll-mt-28 p-3 transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] motion-reduce:transition-none ${
+                  className={`snap-project group ${panel} scroll-mt-28 p-3 transition-[opacity,transform,filter] duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] ${
                     !isSeen
                       ? "translate-y-12 scale-[0.96] opacity-0 blur-[6px]"
                       : isActive
