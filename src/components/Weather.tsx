@@ -7,7 +7,7 @@ import { useTheme } from "@/lib/useTheme";
 export type WeatherMode = "rain" | "shine";
 
 const RAIN_SKY = "radial-gradient(ellipse at top,#1a2130 0%,#000 70%)";
-const SHINE_SKY = "radial-gradient(ellipse 75% 65% at 85% 0%,#f3ead6 0%,#f5f0e4 35%,#f6f6f3 75%)";
+const SHINE_SKY = "radial-gradient(ellipse 75% 65% at 85% 0%,#f4eee1 0%,#f6f3ea 35%,#f6f6f3 75%)";
 
 const FADE_MS = 900;
 
@@ -89,8 +89,8 @@ export function Particles({ mode }: { mode: WeatherMode }) {
       const breathe = 0.85 + 0.15 * Math.sin(time * 0.5);
 
       const bloom = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 0.7);
-      bloom.addColorStop(0, `rgba(232,214,176,${0.45 * breathe})`);
-      bloom.addColorStop(0.4, `rgba(236,222,190,${0.18 * breathe})`);
+      bloom.addColorStop(0, `rgba(232,214,176,${0.28 * breathe})`);
+      bloom.addColorStop(0.4, `rgba(236,222,190,${0.1 * breathe})`);
       bloom.addColorStop(1, "rgba(236,222,190,0)");
       ctx.fillStyle = bloom;
       ctx.fillRect(0, 0, w, h);
@@ -105,7 +105,7 @@ export function Particles({ mode }: { mode: WeatherMode }) {
       ctx.translate(sx, sy);
       for (const b of beams) {
         const ang = b.a + Math.sin(time * b.sp) * 0.04;
-        const alpha = 0.12 + 0.08 * Math.sin(time * b.sp * 2 + b.a);
+        const alpha = 0.07 + 0.045 * Math.sin(time * b.sp * 2 + b.a);
         const g = ctx.createLinearGradient(0, 0, Math.cos(ang) * r * 1.4, Math.sin(ang) * r * 1.4);
         g.addColorStop(0, `rgba(226,206,162,${alpha})`);
         g.addColorStop(1, "rgba(226,206,162,0)");
